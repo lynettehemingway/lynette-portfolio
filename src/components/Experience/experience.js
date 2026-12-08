@@ -34,6 +34,18 @@ const roles = [
             "Designed 10+ Figma screens for an ArcGIS splice editor and implemented interfaces in React and TypeScript.",
             "Designed ColorFinder, an interactive tool for identifying fiber strands."
         ]
+    },
+    {
+        "company": "Raia Labs",
+        "title": "AI Automation Associate",
+        "dates": "October 2026 - Present",
+        "timelineDates": "Oct 2026–Present",
+        "start": "2026-10",
+        "bullets": [
+            "Built 5+ AI automation workflows, reducing repetitive tasks by 35% and saving 20+ hours monthly.",
+            "Integrated AI agents with 6+ systems through MCP and REST APIs, cutting data processing time by 40%.",
+            "Evaluated 10+ routing rules and guardrails, improving AI accuracy by 25% and reducing failures by 30%."
+        ]
     }
 ];
 

@@ -14,8 +14,35 @@ import db from "../../assets/db.png";
 import cc from "../../assets/cc.png";
 import uweather from "../../assets/uweather.png";
 import pickle from "../../assets/pickleportal.png";
+import digitalCloset from "../../assets/dressing-room-logo.png";
+import gleepGlorp from "../../assets/gleep-glorp.png";
+import caseStudyLayouts from "../../assets/case-study-layouts.png";
 
 const projects = [
+    {
+        name: "A Case Study on Case Studies",
+        description: "Three versions of CARTograph: editorial, bold, and minimal layouts exploring how presentation changes the way people read a case study.",
+        skills: ["Visual Design", "Typography", "Frontend Development"],
+        image: caseStudyLayouts,
+        imagePosition: "center 25%",
+        liveLink: "https://lynettehemingway.github.io/case-studies/index.html",
+    },
+    {
+        name: "Digital Closet",
+        description: "The Dressing Room: a digital wardrobe for organizing clothes, recreating inspiration looks, and saving outfits.",
+        skills: ["Product Design", "Outfit Planning", "React"],
+        image: digitalCloset,
+        imageFit: "cover",
+        liveLink: "https://dressing-room-theta.vercel.app/#home",
+    },
+    {
+        name: "Gleep Glorp",
+        description: "A single-player space adventure starring a pizza-delivery alien cat, presented by Re:Pixel Studio.",
+        skills: ["Game Design", "Visual Storytelling", "Team Project"],
+        image: gleepGlorp,
+        imageFit: "cover",
+        liveLink: "https://lynettehemingway.github.io/re-pixel_studio/",
+    },
     {
         name: "NaviGator",
         description: "UF's autonomous maritime system, built with the Machine Intelligence Laboratory.",

@@ -2,11 +2,13 @@ import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {List, X} from '@phosphor-icons/react';
 import AsciiAtmosphere from './components/AsciiAtmosphere';
 import TypewriterName from './components/TypewriterName';
+import BinaryTree from './components/BinaryTree';
 import './figma-design.css';
 import './case-study-design.css';
 import './projects-editorial.css';
 import './work-design.css';
 import './starfield-design.css';
+import './home-composition.css';
 
 const Projects = lazy(() => import('./components/Projects/projects'));
 const Experience = lazy(() => import('./components/Experience/experience'));
@@ -49,11 +51,12 @@ export default function App() {
     </aside>
     <main id="page-content" className={`portfolio-page portfolio-page--${pageClass}`} ref={heading} tabIndex={-1} key={page}>
       {page === 'home' && <div className="home-scene starfield-home">
+        <BinaryTree />
         <div className="starfield-identity"><TypewriterName /><p className="starfield-role">Product Designer</p></div>
       </div>}
       <Suspense fallback={<div className="portfolio-loading" role="status">Loading...</div>}>
         {(page === 'projects' || page === 'project-journal') && <Projects theme="dark" archive={page === 'project-journal'} />}
-        {page === 'work' && <><header className="work-page-heading"><h1>My work</h1><p>experience / 2025–2026</p></header><Experience /></>}
+        {page === 'work' && <><header className="work-page-heading"><h1>My work</h1><p>experience / 2025–2026</p><a className="resume-download" href="/LynetteHemingway_Resume.pdf" target="_blank" rel="noopener noreferrer">View resume ↗</a></header><Experience /></>}
         {page === 'contact' && <Contact />}
       </Suspense>
     </main>

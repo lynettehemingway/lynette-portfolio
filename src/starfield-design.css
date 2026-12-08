@@ -15,6 +15,15 @@ html.atmosphere-active,html.atmosphere-active body,html.atmosphere-active #root{
 .atmosphere-site .portfolio-page--home{inset:0;padding:0;height:100dvh;overflow:hidden}
 .atmosphere-site .home-scene.starfield-home{width:100%;height:100%;display:grid;place-items:center;transform:none}
 .starfield-identity{width:100%;padding:0 24px 2vh;text-align:center;pointer-events:none}
+.binary-tree{position:absolute;bottom:2vh;left:50%;transform:translateX(-50%);width:min(1100px,110vw);height:min(90vh,850px);pointer-events:none;color:#b5b5b5;opacity:.65}
+.binary-tree path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:tree-grow .8s ease-out var(--branch-delay) forwards}
+.binary-tree-canopy{transform-origin:450px 610px;animation:tree-sway 12s ease-in-out 4.5s infinite alternate}
+@keyframes tree-grow{to{stroke-dashoffset:0}}
+@keyframes tree-sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.binary-tree path{animation:none;stroke-dashoffset:0}.binary-tree-canopy{animation:none}}
+.starfield-identity{position:relative;z-index:1}
+.resume-download{display:inline-block;margin-top:16px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:12px}
+.resume-download:hover{border-color:var(--paper)}
 .atmosphere-site.figma-site .starfield-identity h1{font-family:Manrope,Arial,sans-serif;font-size:clamp(64px,8.6vw,136px);font-weight:350;letter-spacing:-.075em;line-height:1.02;margin:0;color:#f4f4f4;text-shadow:0 2px 30px #1616167a}
 .atmosphere-site .starfield-identity h1>span{font-weight:350;color:#f0f0f0}
 .starfield-role{font-size:14px;letter-spacing:.16em;margin:28px 0 0;color:var(--silver);font-weight:450;line-height:1.5}
@@ -153,7 +162,7 @@ html.atmosphere-active .studio-card-actions{display:flex;flex-wrap:wrap;gap:12px
 .atmosphere-site.figma-site--home .portfolio-sidebar nav a:hover{background:var(--paper);color:var(--night);border-color:var(--paper);transform:translateY(-3px)}
 .atmosphere-site.figma-site--home .portfolio-sidebar nav a:hover .nav-direction{color:var(--night)}
 .atmosphere-site.figma-site--home .starfield-about-link{top:28px;right:34px;bottom:auto;left:auto;transform:none;font-size:11px;border:0;color:var(--quiet)}
-.atmosphere-site .studio-preview img,html.atmosphere-active .expanded-image,html.atmosphere-active .case-study-modal img{filter:grayscale(1)}
+.atmosphere-site .studio-preview img,.atmosphere-site .reel-project img,html.atmosphere-active .expanded-image,html.atmosphere-active .case-study-modal img{filter:none}
 .atmosphere-site .atmosphere-canvas{mask-image:none;opacity:.9}
 .atmosphere-site:not(.figma-site--home) .atmosphere-canvas{opacity:.18}
 @media(max-width:700px){
