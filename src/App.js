@@ -1,6 +1,5 @@
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {List, X} from '@phosphor-icons/react';
-import AsciiAtmosphere from './components/AsciiAtmosphere';
 import TypewriterName from './components/TypewriterName';
 import BinaryTree from './components/BinaryTree';
 import './figma-design.css';
@@ -44,7 +43,6 @@ export default function App() {
   };
   const pageClass = page === 'project-journal' ? 'projects' : page;
   return <div className={`pond-site figma-site atmosphere-site figma-site--${pageClass}`} data-theme="dark">
-    <AsciiAtmosphere />
     <button ref={menuButton} className="sky-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="portfolio-navigation" onClick={() => setMenuOpen(value => !value)} onKeyDown={closeMenu}>{menuOpen ? <X size={26} /> : <List size={26} />}</button>
     <aside className={`portfolio-sidebar${menuOpen ? ' is-open' : ''}`} onKeyDown={closeMenu}>
       <nav id="portfolio-navigation" aria-label="Main navigation" onClick={() => setMenuOpen(false)}>{pages.filter(item => page !== 'home' || item !== 'home').map(item => <a key={item} href={`#${item}`} aria-label={item[0].toUpperCase() + item.slice(1)} aria-current={(page === item || (page === 'project-journal' && item === 'projects')) ? 'page' : undefined}><span>{item}</span><span className="nav-direction" aria-hidden="true">↗</span></a>)}</nav>
@@ -56,7 +54,7 @@ export default function App() {
       </div>}
       <Suspense fallback={<div className="portfolio-loading" role="status">Loading...</div>}>
         {(page === 'projects' || page === 'project-journal') && <Projects theme="dark" archive={page === 'project-journal'} />}
-        {page === 'work' && <><header className="work-page-heading"><h1>My work</h1><p>experience / 2025–2026</p><a className="resume-download" href="/LynetteHemingway_Resume.pdf" target="_blank" rel="noopener noreferrer">View resume ↗</a></header><Experience /></>}
+        {page === 'work' && <><header className="work-page-heading"><h1>My work</h1><p>experience / 2025–2026</p></header><Experience /></>}
         {page === 'contact' && <Contact />}
       </Suspense>
     </main>

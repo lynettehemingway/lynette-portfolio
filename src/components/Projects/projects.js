@@ -252,7 +252,7 @@ const Projects = ({ theme = 'dark' }) => {
     return (
     <section id="projects" className="project-studio" aria-labelledby="projects-title">
       <div className="projContent">
-        <header className="studio-heading"><div><p className="studio-kicker">DESIGN + DEVELOPMENT</p><h1 id="projects-title" tabIndex={-1}>Selected projects<span>.</span></h1></div><span className="project-count">{portfolioProjects.length} projects</span></header>
+        <header className="studio-heading"><div><h1 id="projects-title" tabIndex={-1}>Selected projects<span>.</span></h1></div><span className="project-count">{portfolioProjects.length} projects</span></header>
         <section className="project-reel" aria-labelledby="project-motion-title">
           <header><h2 id="project-motion-title">A few things I've made</h2><button type="button" aria-label={motionPaused?'Resume project strip':'Pause project strip'} aria-pressed={motionPaused} onClick={()=>setMotionPaused(v=>!v)}>{motionPaused?'Play':'Pause'}</button></header>
           <div className="project-reel-viewport"><div className="project-reel-track" data-paused={motionPaused}>{[0,1].map(copy=><div className="project-reel-group" key={copy} aria-hidden={copy===1?true:undefined}>{portfolioProjects.map(project=><div className="reel-project" key={project.name}><img src={project.image} alt="" loading="lazy"/><span>{project.name}</span></div>)}</div>)}</div></div>
