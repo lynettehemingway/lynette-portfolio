@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./projects.css";
 import { createPortal } from "react-dom";
-import ProjectShowcase from "./ProjectShowcase";
-import ProjectBrowser from "./ProjectBrowser";
-import CaseStudyReader from "./CaseStudyReader";
+
+
+import CaseStudyReader, {PhoneGroup} from "./CaseStudyReader";
 import "./project-showcase.css";
 
 
@@ -76,7 +76,7 @@ const projects = [
     },
     {
         name: "CostCompass",
-        description: "Maps cost-of-living data using census data and AI.",
+        description: "Compare the cost of living across the US using census data.",
         skills: ["Information Architecture", "Map UX", "Figma"],
         image: cc,
         githubLink: "https://github.com/CloudRazerz/CostCompass"
@@ -184,25 +184,14 @@ const studyHighlights = {
   }
 };
 
-const portfolioProjects = [
-  ...visibleCaseStudies.map(study => ({...study, study, destination: study.link || study.figmaLink, action: study.link ? 'Project' : 'Prototype'})),
-  ...projects.map(project => ({...project, destination: project.liveLink || project.githubLink, action: project.liveLink ? 'Live' : 'Source'}))
-];
-
-
-
 const Projects = ({ theme = 'dark' }) => {
     const [selectedStudy, setSelectedStudy] = useState(() => caseStudies.find(study => window.location.hash === '#projects/' + study.name.toLowerCase()) || null);
     const dismissStudy = React.useCallback(() => {
       setSelectedStudy(null);
       if (window.location.hash.startsWith('#projects/')) window.history.replaceState(null, '', '#projects');
     }, []);
-    const [expanded, setExpanded] = useState(null);
-    const closeExpanded = React.useCallback(() => setExpanded(null), []);
-    const modalOpen = Boolean(selectedStudy || expanded);
-
+    const modalOpen = Boolean(selectedStudy);
     const dialogRef = useRef(null);
-    const browserRef = useRef(null);
 
     useEffect(() => {
         if (!modalOpen) return undefined;
@@ -213,7 +202,7 @@ const Projects = ({ theme = 'dark' }) => {
         site?.setAttribute('inert', '');
         dialog?.querySelector('button')?.focus();
         const closeOnEscape = (event) => {
-            if (event.key === "Escape") { dismissStudy(); closeExpanded(); }
+            if (event.key === "Escape") { dismissStudy(); }
             if (event.key === "Tab" && dialog) {
                 const items = [...dialog.querySelectorAll('button, a[href], iframe')];
                 const first = items[0];
@@ -233,16 +222,43 @@ const Projects = ({ theme = 'dark' }) => {
             else document.getElementById('projects-title')?.focus({preventScroll: true});
             document.removeEventListener("keydown", closeOnEscape);
         };
-    }, [modalOpen, selectedStudy, expanded, dismissStudy, closeExpanded]);
+    }, [modalOpen, selectedStudy, dismissStudy]);
 
     return (
     <section id="projects" className="project-studio" aria-labelledby="projects-title">
       <div className="projContent">
-        <header className="studio-heading"><div><h1 id="projects-title" tabIndex={-1}>Projects</h1></div><button className="gallery-jump" onClick={()=>document.getElementById('gallery-heading').focus()}>Gallery ↓</button></header>
-        <ProjectBrowser ref={browserRef} projects={portfolioProjects} onOpenStudy={study=>{setSelectedStudy(study);window.history.replaceState(null,'','#projects/'+study.name.toLowerCase());}}/>
-        <div className="project-collection-label"><h2 id="gallery-heading" tabIndex={-1}>Gallery</h2><span>{portfolioProjects.length} projects</span></div>
-        <div className="studio-projects">{portfolioProjects.map(project=><article className="studio-card" key={project.name}><button type="button" className="project-open" aria-label={'View '+project.name+' project'} onClick={()=>{if(project.study){setSelectedStudy(project.study);window.history.replaceState(null,'','#projects/'+project.name.toLowerCase());}else if(project.liveLink){browserRef.current?.open(project);}else setExpanded(project);}}><ProjectShowcase project={project} /><div className="studio-card-copy"><div className="studio-card-meta"><span>{project.study?'Product design':project.skills[0]}</span><span aria-hidden="true">&#8599;</span></div><h2>{project.name}</h2><p>{project.description}</p></div></button></article>)}</div>
-        {expanded&&createPortal(<div className="project-expanded-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeExpanded();}}><section ref={dialogRef} className="project-expanded" data-project={expanded.name} role="dialog" aria-modal="true" aria-labelledby="expanded-project-title" tabIndex={-1}><header className="titlebar"><span>{expanded.name.toLowerCase()}.project</span><button type="button" className="expanded-close" onClick={closeExpanded} aria-label="Close project preview">&#215;</button></header><div className="project-expanded-body"><div className="expanded-image-frame"><img className="expanded-image" src={expanded.image} alt={expanded.name+' expanded preview'}/></div><div className="expanded-copy"><p className="studio-kicker">{expanded.study?'PRODUCT DESIGN CASE STUDY':expanded.skills[0]}</p><h2 id="expanded-project-title">{expanded.name}</h2><p>{expanded.description}</p><ul>{expanded.skills.map(skill=><li key={skill}>{skill}</li>)}</ul>{expanded.study&&<><h3>My contribution</h3><p>{expanded.study.roleSummary}</p><h3>Outcome</h3><p>{expanded.study.outcome}</p></>}<div className="studio-card-actions">{expanded.study&&<button type="button" onClick={()=>{setExpanded(null);setSelectedStudy(expanded.study);}}>Read full case study</button>}<a href={expanded.destination} target="_blank" rel="noopener noreferrer">Open {expanded.action.toLowerCase()} &#8599;</a></div></div></div></section></div>,document.body)}
+        <div className="folio">
+          <h1 id="projects-title" tabIndex={-1}>Projects</h1>
+          {visibleCaseStudies.map(study => {
+            const grocery = study.name === 'CARTograph';
+            return <article className="feature-story" key={study.name}>
+              <div className="feature-copy">
+                <span className="folio-note">{grocery ? 'Hackathon · 2nd place' : 'Design prototype · 2 weeks'}</span>
+                <h2>{study.name}</h2>
+                <p>{grocery
+                  ? 'Is a cheaper grocery store worth the extra drive? I designed the shopping flow that lets people compare prices and plan a route before they leave home.'
+                  : 'Students were missing deadlines scattered across email and Canvas. I helped design a dashboard that groups messages by class and puts upcoming deadlines in view.'}</p>
+                <button type="button" aria-label={'View '+study.name+' project'} onClick={()=>{
+                  setSelectedStudy(study);
+                  window.history.replaceState(null,'','#projects/'+study.name.toLowerCase());
+                }}>Read case study <span aria-hidden="true">→</span></button>
+              </div>
+              <div className="feature-art">{grocery ? <PhoneGroup/> : <img src={study.image} alt="ClassMail student illustration"/>}</div>
+            </article>;
+          })}
+          <h2 className="more-title">More projects</h2>
+          {projects.map(project => <details key={project.name} name="portfolio-index" className="index-entry">
+            <summary><strong>{project.name}</strong><span>{project.skills[0]}</span><i aria-hidden="true"/></summary>
+            <div className="entry-content">
+              <img loading="lazy" src={project.image} alt={project.name+' preview'}/>
+              <div><p>{project.description}</p>
+                <a href={project.liveLink || project.githubLink} target="_blank" rel="noopener noreferrer">
+                  {project.liveLink ? 'Visit website' : 'View on GitHub'} ↗
+                </a>
+              </div>
+            </div>
+          </details>)}
+        </div>
             {selectedStudy && createPortal(<CaseStudyReader ref={dialogRef} study={selectedStudy} highlights={studyHighlights[selectedStudy.name]} onClose={dismissStudy} />, document.body)}
         </div>
     </section>

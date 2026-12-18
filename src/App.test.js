@@ -41,26 +41,17 @@ test('legacy quiz links fall back to the portfolio',()=>{
  expect(screen.queryByText('quizzes.exe')).not.toBeInTheDocument();
  expect(screen.queryByText('now_playing.mp3')).not.toBeInTheDocument();
 });
-test('projects have one card action each, moving previews and accessible expanded details',()=>{
+test('projects lead with two case studies and expand other work in place',()=>{
  window.history.replaceState(null,'','#projects');
  render(<App/>);
- expect(screen.getByRole('heading',{name:/^Projects$/})).toBeInTheDocument();
- expect(screen.getAllByRole('button',{name:/^View .* project$/})).toHaveLength(10);
- expect(screen.queryByRole('group',{name:'Project layout'})).not.toBeInTheDocument();
- fireEvent.click(screen.getByRole('button',{name:'Pause project strip'}));
- expect(screen.getByRole('button',{name:'Resume project strip'})).toHaveAttribute('aria-pressed','true');
- screen.getByRole('button',{name:'View PicklePortal project'}).focus();
- fireEvent.click(screen.getByRole('button',{name:'View PicklePortal project'}));
- let dialog=screen.getByRole('dialog',{name:'PicklePortal'});
- expect(within(dialog).getByRole('link',{name:/Open source/})).toHaveAttribute('href','https://github.com/RJ-Tabelon/PicklePortal');
- expect(screen.getByRole('button',{name:'Close project preview'})).toHaveFocus();
- fireEvent.keyDown(document,{key:'Escape'});
- expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
- expect(screen.getByRole('button',{name:'View PicklePortal project'})).toHaveFocus();
+ expect(screen.getByRole('heading',{name:'Projects'})).toBeInTheDocument();
+ expect(screen.getAllByRole('button',{name:/^View .* project$/})).toHaveLength(2);
+ expect(screen.queryByLabelText('Project desktop')).not.toBeInTheDocument();
+ const entry=screen.getByText('PicklePortal').closest('details');
+ fireEvent.click(entry.querySelector('summary'));
+ expect(within(entry).getByRole('link',{name:/View on GitHub/})).toHaveAttribute('href','https://github.com/RJ-Tabelon/PicklePortal');
  fireEvent.click(screen.getByRole('button',{name:'View CARTograph project'}));
- dialog=screen.getByRole('dialog',{name:'CARTograph'});
- fireEvent.click(within(dialog).getByRole('button',{name:'Read full case study'}));
- expect(screen.getByRole('heading',{name:'The challenge'})).toBeInTheDocument();
+ expect(screen.getByRole('dialog',{name:/Helping shoppers/})).toBeInTheDocument();
  fireEvent.keyDown(document,{key:'Escape'});
  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });

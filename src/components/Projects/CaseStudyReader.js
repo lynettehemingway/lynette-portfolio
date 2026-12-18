@@ -16,6 +16,10 @@ function Phone({screen}) {
 }
 
 
+export function PhoneGroup(){
+  return <div className="case-cover-phones">{screens.map(screen=><Phone screen={screen} key={screen.label}/>)}</div>;
+}
+
 const CaseStudyReader = forwardRef(function CaseStudyReader({study, highlights, onClose}, ref) {
   const isCarto=study.name==='CARTograph';
   const sections=useRef({});
@@ -34,7 +38,7 @@ const CaseStudyReader = forwardRef(function CaseStudyReader({study, highlights, 
         <p className="case-intro-deck">{isCarto?'Price, distance, and meal planning. One connected shopping experience.':'A student-centered MVP connecting messages, classes, and deadlines.'}</p>
       </header>
       <figure className="case-cover">
-        {isCarto?<div className="case-cover-phones">{screens.map(screen=><Phone screen={screen} key={screen.label}/>)}</div>:<img src={study.image} alt="ClassMail academic communication illustration"/>}
+        {isCarto?<PhoneGroup/>:<img src={study.image} alt="ClassMail academic communication illustration"/>}
         <figcaption>{isCarto?'CARTograph / compare stores, plan a list, choose your trip':'ClassMail / an academic communication MVP'}</figcaption>
       </figure>
       <div className="case-reading-width">
