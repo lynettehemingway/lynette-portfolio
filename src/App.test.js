@@ -44,7 +44,7 @@ test('legacy quiz links fall back to the portfolio',()=>{
 test('projects have one card action each, moving previews and accessible expanded details',()=>{
  window.history.replaceState(null,'','#projects');
  render(<App/>);
- expect(screen.getByRole('heading',{name:/^Selected projects/})).toBeInTheDocument();
+ expect(screen.getByRole('heading',{name:/^Projects$/})).toBeInTheDocument();
  expect(screen.getAllByRole('button',{name:/^View .* project$/})).toHaveLength(10);
  expect(screen.queryByRole('group',{name:'Project layout'})).not.toBeInTheDocument();
  fireEvent.click(screen.getByRole('button',{name:'Pause project strip'}));

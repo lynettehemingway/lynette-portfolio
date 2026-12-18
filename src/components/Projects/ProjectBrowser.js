@@ -1,11 +1,11 @@
 import MoonLake from './MoonLake';
 import React, {forwardRef, useEffect, useImperativeHandle, useRef, useState} from 'react';
-import {Desktop, FileText, GameController, Globe, TShirt, Boat, TennisBall, Coins, CloudSun, MusicNotes, MapPin, Envelope, ShoppingCart, Users, Flower, X, Minus, Square, ArrowsOut, ArrowUpRight, ArrowLeft, SquaresFour} from '@phosphor-icons/react';
+import {Desktop, FileText, Globe, TShirt, Boat, TennisBall, Coins, CloudSun, MusicNotes, MapPin, Envelope, ShoppingCart, Users, Flower, X, Minus, Square, ArrowsOut, ArrowUpRight, ArrowLeft, SquaresFour} from '@phosphor-icons/react';
 import './project-browser.css';
 
 const iconColors=['#a8c4dd','#d8b6cf','#c4d0a0','#d3bf8f','#b2c9da','#dfb69c','#b7cca5','#cbbdde','#e2c89e','#a8c5c1','#c3b3d1','#d9bd9f'];
 function ProjectIcon({project,size=31}) {
-  const icons={'Digital Closet':TShirt,'Gleep Glorp':GameController,NaviGator:Boat,PicklePortal:TennisBall,UFFSA:Users,Centsible:Coins,'uweather ☁':CloudSun,Deadbeat:MusicNotes,CostCompass:MapPin,'Lion Dance Team':Flower,ClassMail:Envelope,CARTograph:ShoppingCart};
+  const icons={'Digital Closet':TShirt,NaviGator:Boat,PicklePortal:TennisBall,UFFSA:Users,Centsible:Coins,'uweather ☁':CloudSun,Deadbeat:MusicNotes,CostCompass:MapPin,'Lion Dance Team':Flower,ClassMail:Envelope,CARTograph:ShoppingCart};
   const Icon=icons[project.name]||Globe;
   return <Icon size={size} weight="duotone"/>;
 }

@@ -13,7 +13,6 @@ const scenes = {
   CARTograph: ['mint', 'phones'],
   ClassMail: ['lilac', 'art'],
   'Digital Closet': ['sand', 'art'],
-  'Gleep Glorp': ['space', 'game'],
   NaviGator: ['blue', 'browser'],
   PicklePortal: ['mint', 'browser'],
   UFFSA: ['peach', 'browser'],

@@ -19,7 +19,6 @@ import cc from "../../assets/cc.png";
 import uweather from "../../assets/uweather.png";
 import pickle from "../../assets/pickleportal.png";
 import digitalCloset from "../../assets/dressing-room-logo.png";
-import gleepGlorp from "../../assets/gleep-glorp.png";
 
 const projects = [
     {
@@ -29,14 +28,6 @@ const projects = [
         image: digitalCloset,
         imageFit: "cover",
         liveLink: "https://dressing-room-theta.vercel.app/#home",
-    },
-    {
-        name: "Gleep Glorp",
-        description: "A single-player space adventure starring a pizza-delivery alien cat, presented by Re:Pixel Studio.",
-        skills: ["Game Design", "Visual Storytelling", "Team Project"],
-        image: gleepGlorp,
-        imageFit: "cover",
-        liveLink: "https://lynettehemingway.github.io/re-pixel_studio/",
     },
     {
         name: "NaviGator",
