@@ -2,14 +2,14 @@ import React, {forwardRef, useEffect} from 'react';
 import {ArrowLeft, ArrowUpRight} from '@phosphor-icons/react';
 import mapScreen from '../../assets/cartograph/map.png';
 import loginScreen from '../../assets/cartograph/login.png';
-import homeScreen from '../../assets/cartograph/home.png';
+import homeScreen from '../../assets/cartograph/home-preview.png';
 import ClassMailScreen from './ClassMailScreen';
 import './case-study-reader.css';
 
 const screens = {
   CARTograph: [
     {image:loginScreen, label:'Sign in', framed:true},
-    {image:homeScreen, label:'Shopping list and recent trips'},
+    {image:homeScreen, label:'Home with map preview and recent activity', framed:true, preview:true},
     {image:mapScreen, label:'Map and nearby stores'}
   ],
   ClassMail: [
@@ -21,11 +21,11 @@ const screens = {
 
 export function PhoneGroup({name}) {
   return <div className="case-cover-phones">
-    {screens[name].map(({view, image, label, framed}) =>
+    {screens[name].map(({view, image, label, framed, preview}) =>
       <div key={label} className={'case-phone' + (framed ? ' case-phone--framed' : '')}>
         {view
           ? <ClassMailScreen view={view} label={name+' '+label}/>
-          : <img src={image} alt={name+' '+label} loading="lazy"/>}
+          : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading="lazy"/>}
         {!framed && <span aria-hidden="true"/>}
       </div>
     )}
