@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./projects.css";
 import { createPortal } from "react-dom";
+import ProjectShowcase from "./ProjectShowcase";
+import ProjectBrowser from "./ProjectBrowser";
+import CaseStudyReader from "./CaseStudyReader";
+import "./project-showcase.css";
 
 
 import carto from "../../assets/carto.jpg";
@@ -16,17 +20,8 @@ import uweather from "../../assets/uweather.png";
 import pickle from "../../assets/pickleportal.png";
 import digitalCloset from "../../assets/dressing-room-logo.png";
 import gleepGlorp from "../../assets/gleep-glorp.png";
-import caseStudyLayouts from "../../assets/case-study-layouts.png";
 
 const projects = [
-    {
-        name: "A Case Study on Case Studies",
-        description: "Three versions of CARTograph: editorial, bold, and minimal layouts exploring how presentation changes the way people read a case study.",
-        skills: ["Visual Design", "Typography", "Frontend Development"],
-        image: caseStudyLayouts,
-        imagePosition: "center 25%",
-        liveLink: "https://lynettehemingway.github.io/case-studies/index.html",
-    },
     {
         name: "Digital Closet",
         description: "The Dressing Room: a digital wardrobe for organizing clothes, recreating inspiration looks, and saving outfits.",
@@ -206,24 +201,24 @@ const portfolioProjects = [
 
 
 const Projects = ({ theme = 'dark' }) => {
-    const [selectedStudy, setSelectedStudy] = useState(() => window.location.hash === '#projects/classmail' ? caseStudies.find(study => study.name === 'ClassMail') : null);
+    const [selectedStudy, setSelectedStudy] = useState(() => caseStudies.find(study => window.location.hash === '#projects/' + study.name.toLowerCase()) || null);
     const dismissStudy = React.useCallback(() => {
       setSelectedStudy(null);
-      if (window.location.hash === '#projects/classmail') window.history.replaceState(null, '', '#projects');
+      if (window.location.hash.startsWith('#projects/')) window.history.replaceState(null, '', '#projects');
     }, []);
-    const [motionPaused, setMotionPaused] = useState(false);
     const [expanded, setExpanded] = useState(null);
     const closeExpanded = React.useCallback(() => setExpanded(null), []);
     const modalOpen = Boolean(selectedStudy || expanded);
 
     const dialogRef = useRef(null);
+    const browserRef = useRef(null);
 
     useEffect(() => {
         if (!modalOpen) return undefined;
         const previousOverflow = document.body.style.overflow;
         const trigger = document.activeElement;
         const dialog = dialogRef.current;
-        const site = document.querySelector('.pixel-universe');
+        const site = document.querySelector('.atmosphere-site');
         site?.setAttribute('inert', '');
         dialog?.querySelector('button')?.focus();
         const closeOnEscape = (event) => {
@@ -252,115 +247,12 @@ const Projects = ({ theme = 'dark' }) => {
     return (
     <section id="projects" className="project-studio" aria-labelledby="projects-title">
       <div className="projContent">
-        <header className="studio-heading"><div><h1 id="projects-title" tabIndex={-1}>Selected projects<span>.</span></h1></div><span className="project-count">{portfolioProjects.length} projects</span></header>
-        <section className="project-reel" aria-labelledby="project-motion-title">
-          <header><h2 id="project-motion-title">A few things I've made</h2><button type="button" aria-label={motionPaused?'Resume project strip':'Pause project strip'} aria-pressed={motionPaused} onClick={()=>setMotionPaused(v=>!v)}>{motionPaused?'Play':'Pause'}</button></header>
-          <div className="project-reel-viewport"><div className="project-reel-track" data-paused={motionPaused}>{[0,1].map(copy=><div className="project-reel-group" key={copy} aria-hidden={copy===1?true:undefined}>{portfolioProjects.map(project=><div className="reel-project" key={project.name}><img src={project.image} alt="" loading="lazy"/><span>{project.name}</span></div>)}</div>)}</div></div>
-        </section>
-        <div className="studio-projects">{portfolioProjects.map(project=><article className="studio-card" key={project.name}><button type="button" className="project-open" aria-label={'View '+project.name+' project'} onClick={()=>setExpanded(project)}><div className="studio-preview"><img src={project.image} alt={project.name+' preview'} loading="lazy" style={{objectPosition:project.imagePosition||'center',objectFit:project.imageFit||'cover'}}/></div><div className="studio-card-copy"><div className="studio-card-meta"><span>{project.study?'Product design':project.skills[0]}</span><span aria-hidden="true">&#8599;</span></div><h2>{project.name}</h2><p>{project.description}</p></div></button></article>)}</div>
+        <header className="studio-heading"><div><h1 id="projects-title" tabIndex={-1}>Projects</h1></div><button className="gallery-jump" onClick={()=>document.getElementById('gallery-heading').focus()}>Gallery ↓</button></header>
+        <ProjectBrowser ref={browserRef} projects={portfolioProjects} onOpenStudy={study=>{setSelectedStudy(study);window.history.replaceState(null,'','#projects/'+study.name.toLowerCase());}}/>
+        <div className="project-collection-label"><h2 id="gallery-heading" tabIndex={-1}>Gallery</h2><span>{portfolioProjects.length} projects</span></div>
+        <div className="studio-projects">{portfolioProjects.map(project=><article className="studio-card" key={project.name}><button type="button" className="project-open" aria-label={'View '+project.name+' project'} onClick={()=>{if(project.study){setSelectedStudy(project.study);window.history.replaceState(null,'','#projects/'+project.name.toLowerCase());}else if(project.liveLink){browserRef.current?.open(project);}else setExpanded(project);}}><ProjectShowcase project={project} /><div className="studio-card-copy"><div className="studio-card-meta"><span>{project.study?'Product design':project.skills[0]}</span><span aria-hidden="true">&#8599;</span></div><h2>{project.name}</h2><p>{project.description}</p></div></button></article>)}</div>
         {expanded&&createPortal(<div className="project-expanded-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)closeExpanded();}}><section ref={dialogRef} className="project-expanded" data-project={expanded.name} role="dialog" aria-modal="true" aria-labelledby="expanded-project-title" tabIndex={-1}><header className="titlebar"><span>{expanded.name.toLowerCase()}.project</span><button type="button" className="expanded-close" onClick={closeExpanded} aria-label="Close project preview">&#215;</button></header><div className="project-expanded-body"><div className="expanded-image-frame"><img className="expanded-image" src={expanded.image} alt={expanded.name+' expanded preview'}/></div><div className="expanded-copy"><p className="studio-kicker">{expanded.study?'PRODUCT DESIGN CASE STUDY':expanded.skills[0]}</p><h2 id="expanded-project-title">{expanded.name}</h2><p>{expanded.description}</p><ul>{expanded.skills.map(skill=><li key={skill}>{skill}</li>)}</ul>{expanded.study&&<><h3>My contribution</h3><p>{expanded.study.roleSummary}</p><h3>Outcome</h3><p>{expanded.study.outcome}</p></>}<div className="studio-card-actions">{expanded.study&&<button type="button" onClick={()=>{setExpanded(null);setSelectedStudy(expanded.study);}}>Read full case study</button>}<a href={expanded.destination} target="_blank" rel="noopener noreferrer">Open {expanded.action.toLowerCase()} &#8599;</a></div></div></div></section></div>,document.body)}
-            {selectedStudy && createPortal(
-                <div className="pond-site study-portal" data-theme={theme}>
-                <div className="case-study-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) dismissStudy(); }}>
-                    <section ref={dialogRef} className="case-study-modal" tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="case-study-modal-title">
-                        <button className="case-study-modal-close" type="button" onClick={dismissStudy} aria-label="Close case study">×</button>
-
-                        <header className="case-study-modal-hero">
-                            {selectedStudy.image ? (
-                                <img className={selectedStudy.imageFit === "contain" ? "case-study-modal-image--contained" : ""} src={selectedStudy.image} alt={`${selectedStudy.name} project overview`} style={{ objectFit: selectedStudy.imageFit || "cover" }} />
-                            ) : (
-                                <div className="case-study-modal-placeholder" aria-hidden="true">{selectedStudy.placeholder || "UN"}</div>
-                            )}
-                            <div className="case-study-modal-hero-shade" />
-                            <div className="case-study-modal-intro">
-                                <p>{selectedStudy.eyebrow}</p>
-                                <h2 id="case-study-modal-title">{selectedStudy.name}</h2>
-                                <p>{selectedStudy.description}</p>
-                            </div>
-                        </header>
-
-                        <div className="case-study-modal-body">
-                            <dl className="case-study-meta">
-                                {Object.entries(selectedStudy.meta).map(([label, value]) => (
-                                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-                                ))}
-                            </dl>
-
-                            <aside className="case-study-snapshot" aria-label="Project at a glance">
-                              <p className="case-study-step">At a glance / {studyHighlights[selectedStudy.name].status}</p>
-                              <dl className="study-highlights">{[['Problem', 'problem'], ['My contribution', 'contribution'], ['Result', 'result']].map(([label, field]) => <div key={field}><dt>{label}</dt><dd>{studyHighlights[selectedStudy.name][field]}</dd></div>)}</dl>
-                            </aside>
-                            <section className="study-evidence" aria-labelledby="study-evidence-title">
-                              <p className="case-study-step">A closer look at the decision</p><h3 id="study-evidence-title">From scattered steps to a clearer flow</h3>
-                              <div className="study-workflow"><article><h4>Existing workflow</h4><p>{studyHighlights[selectedStudy.name].before}</p></article><article><h4>Proposed experience</h4><p>{studyHighlights[selectedStudy.name].after}</p></article></div>
-                              <dl className="study-reasoning"><div><dt>What informed it</dt><dd>{studyHighlights[selectedStudy.name].signal}</dd></div><div><dt>The design response</dt><dd>{studyHighlights[selectedStudy.name].response}</dd></div></dl>
-                              <p className="study-validation"><strong>Validation so far.</strong> {studyHighlights[selectedStudy.name].validation}</p>
-                            </section>
-                            <div className="case-study-phase">
-                                <header className="case-study-phase-heading"><span>01</span><p>Context</p></header>
-                                <section className="case-study-story-block"><p className="case-study-step">Overview</p><h3>The idea</h3><p>{selectedStudy.description}</p></section>
-                                {selectedStudy.roleSummary && <section className="case-study-story-block"><p className="case-study-step">My role</p><h3>My role on the team</h3><p>{selectedStudy.roleSummary}</p></section>}
-                                {selectedStudy.problem && <section className="case-study-story-block"><p className="case-study-step">Problem</p><h3>The challenge</h3><p>{selectedStudy.problem}</p></section>}
-                                {selectedStudy.users && <section className="case-study-story-block"><p className="case-study-step">Users</p><h3>Who it's for</h3><p>{selectedStudy.users}</p></section>}
-                                {selectedStudy.constraints && <section className="case-study-story-block case-study-constraints"><p className="case-study-step">Constraints</p><h3>Challenges and tradeoffs</h3><ol className="case-study-process">{selectedStudy.constraints.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></section>}
-                            </div>
-
-                            {(selectedStudy.research || selectedStudy.insights || selectedStudy.howMightWe) && (
-                                <div className="case-study-phase">
-                                    <header className="case-study-phase-heading"><span>02</span><p>Discovery</p></header>
-                                    {selectedStudy.research && <section className="case-study-story-block"><p className="case-study-step">Research</p><h3>How we explored it</h3><ul className="case-study-goals">{selectedStudy.research.map((item) => <li key={item}>{item}</li>)}</ul></section>}
-                                    {selectedStudy.insights && <section className="case-study-story-block"><p className="case-study-step">Insights</p><h3>What stood out</h3><ol className="case-study-process">{selectedStudy.insights.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></section>}
-                                    {selectedStudy.howMightWe && <section className="case-study-story-block case-study-hmw"><p className="case-study-step">How might we...</p><blockquote>{selectedStudy.howMightWe}</blockquote></section>}
-                                </div>
-                            )}
-
-                            {(selectedStudy.goals || selectedStudy.journey || selectedStudy.informationArchitecture) && (
-                                <div className="case-study-phase">
-                                    <header className="case-study-phase-heading"><span>03</span><p>Definition</p></header>
-                                    {selectedStudy.goals && <section className="case-study-story-block"><p className="case-study-step">Design goals</p><h3>What success looked like</h3><ul className="case-study-goals">{selectedStudy.goals.map((goal) => <li key={goal}>{goal}</li>)}</ul></section>}
-                                    {selectedStudy.journey && <section className="case-study-story-block"><p className="case-study-step">User journey</p><h3>The core user flow</h3><ol className="case-study-process">{selectedStudy.journey.map((item, index) => <li key={item}><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></section>}
-                                    {selectedStudy.informationArchitecture && <section className="case-study-story-block case-study-information-architecture"><p className="case-study-step">Information architecture</p><h3>Organizing the experience</h3><ul className="case-study-goals">{selectedStudy.informationArchitecture.map((item) => <li key={item}>{item}</li>)}</ul></section>}
-                                </div>
-                            )}
-
-                            {(selectedStudy.sketches || selectedStudy.wireframes || selectedStudy.iterations) && (
-                                <div className="case-study-phase">
-                                    <header className="case-study-phase-heading"><span>04</span><p>Exploration</p></header>
-                                    {selectedStudy.sketches && <section className="case-study-story-block"><p className="case-study-step">Sketches</p><h3>Early directions</h3><p>{selectedStudy.sketches}</p></section>}
-                                    {selectedStudy.wireframes && <section className="case-study-story-block"><p className="case-study-step">Wireframes</p><h3>Building the structure</h3><p>{selectedStudy.wireframes}</p></section>}
-                                    {selectedStudy.iterations && <section className="case-study-story-block"><p className="case-study-step">Iterations</p><h3>How the design evolved</h3><p>{selectedStudy.iterations}</p></section>}
-                                </div>
-                            )}
-
-                            {(selectedStudy.decisions || selectedStudy.image || selectedStudy.figmaLink) && (
-                                <div className="case-study-phase">
-                                    <header className="case-study-phase-heading"><span>05</span><p>Resolution</p></header>
-                                    {selectedStudy.decisions && <section className="case-study-story-block case-study-decisions-section"><p className="case-study-step">Design decisions</p><h3>Why the interface works this way</h3><div className="case-study-decisions">{selectedStudy.decisions.map((decision) => <article key={decision.title}><h4>{decision.title}</h4><p>{decision.text}</p></article>)}</div></section>}
-                                    {(selectedStudy.image || selectedStudy.figmaLink) && <section className="case-study-final-design">{selectedStudy.figmaEmbed ? <iframe src={selectedStudy.figmaEmbed} title={`${selectedStudy.name} interactive prototype`} allowFullScreen /> : selectedStudy.image ? <img src={selectedStudy.image} alt={`${selectedStudy.name} final interface preview`} /> : <div className="case-study-final-placeholder" aria-hidden="true">{selectedStudy.placeholder}</div>}<div><p className="case-study-step">Final UI</p><h3>The final experience</h3><p>{selectedStudy.name === "CARTograph" ? "Open the Figma file to explore the interface and design details." : "Click through the interactive prototype to explore the experience."}</p>{selectedStudy.figmaLink && <a href={selectedStudy.figmaLink} target="_blank" rel="noopener noreferrer">{selectedStudy.name === "CARTograph" ? "Open in Figma" : "Open prototype in Figma"} <span aria-hidden="true">↗</span></a>}</div></section>}
-                                </div>
-                            )}
-
-                            {(selectedStudy.outcome || selectedStudy.reflection || selectedStudy.nextSteps) && (
-                                <div className="case-study-phase case-study-phase--impact">
-                                    <header className="case-study-phase-heading"><span>06</span><p>Impact</p></header>
-                                    <div className="case-study-ending">
-                                        {selectedStudy.outcome && <section><p className="case-study-step">Outcome</p><h3>Where we landed</h3><p>{selectedStudy.outcome}</p></section>}
-                                        {selectedStudy.reflection && <section><p className="case-study-step">Reflection</p><h3>Looking back</h3><p>{selectedStudy.reflection}</p></section>}
-                                    </div>
-                                    {selectedStudy.nextSteps && <section className="case-study-story-block case-study-next-steps"><p className="case-study-step">Next steps</p><h3>Where it goes next</h3><ul className="case-study-goals">{selectedStudy.nextSteps.map((step) => <li key={step}>{step}</li>)}</ul></section>}
-                                </div>
-                            )}
-
-                            {(selectedStudy.link || selectedStudy.status) && (
-                                <footer className="case-study-modal-footer">
-                                    {selectedStudy.link ? <a href={selectedStudy.link} target="_blank" rel="noopener noreferrer">View project on Devpost <span aria-hidden="true">↗</span></a> : <p>{selectedStudy.status}</p>}
-                                </footer>
-                            )}
-                        </div>
-                    </section>
-                </div>
-                </div>, document.body
-            )}
+            {selectedStudy && createPortal(<CaseStudyReader ref={dialogRef} study={selectedStudy} highlights={studyHighlights[selectedStudy.name]} onClose={dismissStudy} />, document.body)}
         </div>
     </section>
     );

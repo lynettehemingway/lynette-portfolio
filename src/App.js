@@ -15,6 +15,7 @@ const Contact = lazy(() => import('./components/Contact/contact'));
 const pages = ['home', 'projects', 'work', 'contact'];
 const readPage = () => {
   const value = window.location.hash.slice(1);
+  if (value.startsWith('projects/')) return 'projects';
   return [...pages, 'project-journal'].includes(value) ? value : 'home';
 };
 

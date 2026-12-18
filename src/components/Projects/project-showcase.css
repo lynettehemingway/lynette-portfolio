@@ -1,0 +1,35 @@
+.atmosphere-site #projects .studio-preview.showcase{--stage:#dce8d3;--stage-ink:#2e4937;position:relative;isolation:isolate;display:grid;place-items:center;height:auto;aspect-ratio:1.38;perspective:1000px;background:var(--stage);overflow:hidden;border:0;border-radius:20px}
+.showcase--lilac{--stage:#e3ddef!important;--stage-ink:#4e4263!important}.showcase--peach{--stage:#f3d7c8!important;--stage-ink:#784b36!important}.showcase--sand{--stage:#eae5d8!important;--stage-ink:#635c49!important}.showcase--space{--stage:#272538!important;--stage-ink:#d0c6e8!important}.showcase--blue{--stage:#d4e3ed!important;--stage-ink:#3c5669!important}.showcase--butter{--stage:#ffedb7!important;--stage-ink:#74602d!important}
+.showcase-orbit{position:absolute;width:77%;aspect-ratio:1;border:1px solid currentColor;color:var(--stage-ink);opacity:.12;border-radius:50%;transform:translate(38%,30%);z-index:-1}
+.atmosphere-site.figma-site #projects .project-open{border:0;border-radius:20px;background:transparent;overflow:visible}
+.atmosphere-site.figma-site #projects .project-open:hover{transform:none}
+.atmosphere-site #projects .studio-card-copy{padding:22px 2px 14px}
+.showcase-browser{width:81%;border-radius:9px;overflow:hidden;background:#fafafa;box-shadow:0 24px 28px -16px #1116,0 0 0 1px #0002;transform:rotateX(7deg) rotateY(-12deg) rotateZ(-5deg);animation:showcase-browser-drift 8s ease-in-out infinite;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.showcase-browser-bar{height:24px;background:#fafafa;display:flex;align-items:center;gap:4px;padding:0 10px;border-bottom:1px solid #0001}
+.showcase-browser-bar i{width:5px;height:5px;background:#cac8c4;border-radius:50%}.showcase-browser-bar i:first-child{background:#d7aaa1}.showcase-browser-bar i:nth-child(2){background:#dfca91}.showcase-browser-bar i:nth-child(3){background:#b7c8ab}
+.showcase-browser-bar span{margin:auto;color:#777;font-size:7px;letter-spacing:.05em;padding-right:20px}
+.showcase-browser-screen{aspect-ratio:1.55;overflow:hidden;background:#fff}
+.atmosphere-site #projects .showcase-browser-screen img{width:100%;height:100%;object-fit:cover!important;transform:none!important}
+.showcase--game .showcase-browser{width:84%;transform:rotateX(4deg) rotateY(10deg) rotateZ(4deg)}
+.showcase-art{width:65%;aspect-ratio:1;display:grid;place-items:center;animation:showcase-art-drift 7s ease-in-out infinite;filter:drop-shadow(0 20px 14px #0002)}
+.atmosphere-site #projects .showcase-art img{width:100%;height:100%;object-fit:contain!important;transform:none!important;border-radius:14px}
+.showcase-devices{position:absolute;inset:14% 12% 15%;perspective:1000px}
+.showcase-phone{position:absolute;width:31%;aspect-ratio: .48;border-radius:24px;background:linear-gradient(100deg,#858781,#191a19 8%,#454742 91%,#acafa8);padding:5px;box-shadow:7px 12px 1px #1d211d,15px 29px 20px -10px #172c3e55;animation:showcase-phone-drift 7s ease-in-out infinite;transform:translateY(var(--lift,0)) rotateY(-20deg) rotateZ(-9deg)}
+.showcase-phone--0{left:0;top:0;--lift:-5%;animation-delay:-2s}.showcase-phone--1{left:34%;top:11%;z-index:2;--lift:3%;animation-delay:-4s}.showcase-phone--2{right:-2%;top:-3%;--lift:-8%}
+.showcase-phone-screen{height:100%;width:100%;border:3px solid #101310;border-radius:20px;overflow:hidden;background:#fff}
+.atmosphere-site #projects .showcase-phone-screen img{height:100%;width:100%;object-fit:cover!important;transform:none!important;object-position:center!important}
+.showcase-island{position:absolute;left:32%;top:10px;width:36%;height:9px;border-radius:10px;background:#090a09}
+.showcase-caption,.showcase-view{position:absolute;bottom:18px;font-size:8px;font-weight:600;letter-spacing:.14em;color:var(--stage-ink)}.showcase-caption{left:20px}.showcase-view{right:20px;letter-spacing:.02em;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}
+.project-open:is(:hover,:focus-visible) .showcase-view{opacity:1;transform:none}.project-open:is(:hover,:focus-visible) .showcase-browser{scale:1.04}
+.showcase[data-paused=true] *,.project-studio[data-motion-paused=true] .project-reel-track{animation-play-state:paused!important}
+@keyframes showcase-browser-drift{0%,100%{translate:0 5px}50%{translate:0 -7px}}
+@keyframes showcase-art-drift{0%,100%{transform:translateY(5px) rotate(-3deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes showcase-phone-drift{0%,100%{translate:0 4px}50%{translate:0 -9px}}
+@media(max-width:700px){.atmosphere-site #projects .studio-preview.showcase{aspect-ratio:1.25;border-radius:16px}.showcase-phone{border-radius:20px}.showcase-phone-screen{border-radius:16px}.showcase-island{top:9px;height:7px}.showcase-caption{font-size:7px;left:16px;bottom:14px}.showcase-view{right:16px;bottom:14px;opacity:1;transform:none}.showcase-browser-bar{height:20px}}
+@media(prefers-reduced-motion:reduce){.showcase *{animation:none!important;transition:none!important}.project-open:is(:hover,:focus-visible) .showcase-browser{scale:1}.showcase-view{transform:none;opacity:1}}
+
+.showcase-heading-tools{display:flex;align-items:center;gap:20px}.atmosphere-site #projects .showcase-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 14px;color:var(--paper);background:#202020;border:1px solid var(--edge);border-radius:24px;font-size:11px}.showcase-motion-toggle:hover{border-color:var(--silver)!important}@media(max-width:700px){.showcase-heading-tools{margin-top:18px;justify-content:flex-end}.atmosphere-site #projects .studio-heading{margin-bottom:22px}}
+
+.atmosphere-site #projects .studio-preview.showcase.showcase--phones{background:transparent;border-radius:0;--stage-ink:#b5b5b5}.showcase--phones .showcase-orbit{display:none}.showcase-phone--framed{padding:0;background:none;box-shadow:none}.showcase-phone--framed .showcase-phone-screen{border:0;border-radius:0;background:transparent}.atmosphere-site #projects .showcase-phone--framed .showcase-phone-screen img{object-fit:contain!important}
+
+.atmosphere-site #projects .studio-preview.project-image-preview{height:auto;aspect-ratio:1.5;background:transparent;border:0;border-radius:0;display:grid;place-items:center;overflow:hidden}.atmosphere-site #projects .studio-preview.project-image-preview img{display:block;width:100%;height:100%;object-fit:contain!important;transform:none!important;transition:none;filter:none}
