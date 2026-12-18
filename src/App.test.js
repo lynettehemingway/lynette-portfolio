@@ -46,12 +46,13 @@ test('projects lead with two case studies and expand other work in place',()=>{
  render(<App/>);
  expect(screen.getByRole('heading',{name:'Projects'})).toBeInTheDocument();
  expect(screen.getAllByRole('button',{name:/^View .* project$/})).toHaveLength(2);
+ expect(screen.getAllByRole('img',{name:/ClassMail/})).toHaveLength(3);
  expect(screen.queryByLabelText('Project desktop')).not.toBeInTheDocument();
  const entry=screen.getByText('PicklePortal').closest('details');
  fireEvent.click(entry.querySelector('summary'));
  expect(within(entry).getByRole('link',{name:/View on GitHub/})).toHaveAttribute('href','https://github.com/RJ-Tabelon/PicklePortal');
  fireEvent.click(screen.getByRole('button',{name:'View CARTograph project'}));
- expect(screen.getByRole('dialog',{name:/Helping shoppers/})).toBeInTheDocument();
+ expect(screen.getByRole('dialog',{name:'CARTograph'})).toBeInTheDocument();
  fireEvent.keyDown(document,{key:'Escape'});
  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });

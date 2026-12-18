@@ -7,9 +7,6 @@ import CaseStudyReader, {PhoneGroup} from "./CaseStudyReader";
 import "./project-showcase.css";
 
 
-import carto from "../../assets/carto.jpg";
-import classmail from "../../assets/classmail.png";
-
 import nav from "../../assets/navigator.png";
 import uffsa from "../../assets/uffsa.png";
 import centsible from "../../assets/centsible.jpg";
@@ -91,100 +88,71 @@ const projects = [
 ];
 
 const caseStudies = [
-    {
-        name: "ClassMail",
-        eyebrow: "Academic communication - MVP concept",
-        description: "Combines email, Canvas announcements, and academic deadlines in one dashboard.",
-        skills: ["Product Design", "User Research", "Figma"],
-        image: classmail,
-        placeholder: "CM",
-        imagePosition: "center",
-        imageFit: "contain",
-        figmaLink: "https://www.figma.com/proto/FLob460o8DWzCK0HrIhopz/Minimum-Viable-Product?node-id=1-6&t=cwzKIRnFokg0UOys-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A5",
-        figmaEmbed: "https://embed.figma.com/proto/FLob460o8DWzCK0HrIhopz/Minimum-Viable-Product?node-id=1-6&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A5&embed-host=share",
-        meta: { role: "Product Designer", timeline: "Two-week design phase", team: "Five-person student team", tools: "Figma" },
-        roleSummary: "I worked on ClassMail as a product designer, helping turn our team's research and shared student experiences into a clear, usable MVP prototype.",
-        problem: "Students had to monitor university email, Canvas, calendars, and other portals at the same time, making important announcements and deadlines easy to miss.",
-        users: "College students managing multiple classes and digital platforms, especially students with heavy course loads, online or hybrid students, and students balancing school with other responsibilities.",
-        research: ["The team surveyed college students about their academic communication habits", "62.5% of respondents used multiple platforms to track school information", "62.5% sometimes or often missed important messages or deadlines", "87.5% said they could see themselves using ClassMail"],
-        insights: ["The problem was fragmentation, not a lack of communication tools", "Urgency, class, and deadline were the most useful ways to organize messages", "Students wanted one clear view without adding another system they had to manage"],
-        howMightWe: "Help students notice and act on important academic messages without replacing the tools their schools already use?",
-        goals: ["Bring academic communication into one dashboard", "Make urgent messages and new deadlines easy to notice", "Reduce inbox overload and decision fatigue", "Keep navigation clean and familiar"],
-        journey: ["Sign in with a university email", "See messages and deadlines in one dashboard", "Filter by class, urgency, or deadline", "Open the information that needs attention", "Return to a clearer academic overview"],
-        informationArchitecture: ["Central dashboard", "Class-based message filters", "Urgency and priority states", "Assignment deadlines", "Message details", "Account and notification controls"],
-        wireframes: "The team completed the wireframing and core-feature design phase in two weeks, moving the concept into an interactive MVP prototype.",
-        decisions: [
-            { title: "Work with existing tools", text: "ClassMail brings information from systems like Outlook and Canvas together instead of asking students to replace them." },
-            { title: "Organize around action", text: "Messages are grouped by class, urgency, and deadline so students can quickly understand what needs attention." },
-            { title: "Keep the interface calm", text: "Simple layouts, readable filters, and color-coded states reduce the decision fatigue common in crowded academic tools." }
-        ],
-        constraints: ["Reliable Canvas and Outlook integrations", "Student privacy and FERPA considerations", "Consistent data syncing across platforms", "Avoiding feature creep and another overwhelming interface"],
-        outcome: "Completed an interactive MVP covering the core experience. In the concept survey, every respondent said the idea was easy to understand and 87.5% could see themselves using it.",
-        nextSteps: ["Test the prototype with college students", "Iterate from usability feedback", "Validate integrations and privacy requirements", "Pilot with a university", "Explore smart summaries and collaborative features"]
-    },
-    {
-        name: "CARTograph",
-        eyebrow: "Grocery planning - 2nd place hackathon winner",
-        description: "Compares grocery prices and plans routes across stores.",
-        skills: ["Product Design", "UX Strategy", "Figma"],
-        image: carto,
-        imagePosition: "center",
-        link: "https://devpost.com/software/cartograph",
-        figmaLink: "https://www.figma.com/design/XistMiifyOV3QTsQ6Caufa/cartograph?node-id=0-1&p=f&t=yQQsfgHBFYQhmXn6-0",
-        meta: { role: "Product Designer", timeline: "Hackathon sprint", team: "Cross-disciplinary hackathon team", tools: "Figma" },
-        roleSummary: "I was the product designer on the team. I shaped the mobile experience, mapped the main shopping flow, and designed the interface in Figma while my teammates handled engineering, AI, and GIS.",
-        problem: "Planning a grocery trip meant juggling lists, retailer apps, prices, and navigation without knowing whether visiting another store would actually save enough money to justify the drive.",
-        users: "Grocery shoppers balancing budget, travel time, meal planning, and convenience.",
-        research: ["I reviewed the grocery-planning workflow across lists, retailer pricing, and navigation", "The team evaluated store and product data through an ArcGIS proof of concept"],
-        insights: ["Savings are only useful when the extra travel still feels worthwhile", "Shopping and meal-planning features must remain convenient and simple", "Users benefit when price, route, and list decisions live in one experience"],
-        howMightWe: "Help shoppers compare the true cost of a grocery trip and confidently choose the best combination of stores?",
-        goals: ["Compare prices across nearby stores", "Balance savings with distance and gas costs", "Combine meal planning and grocery planning", "Keep an ambitious workflow simple"],
-        journey: ["Create a list or import a recipe", "Compare prices across nearby stores", "Review recommended route options", "Choose a route based on savings and travel", "Navigate the shopping trip"],
-        informationArchitecture: ["Home and recent activity", "Map, nearby stores, and deals", "Lists and recipe import", "Route recommendations", "Carter AI assistant", "Profile and shopping preferences"],
-        approach: ["Designed the mobile experience and core shopping flow in Figma", "Organized price comparison, lists, routes, and assistance into one product", "Used team feedback to prioritize the end-to-end experience", "Collaborated with developers responsible for implementation, AI, and GIS"],
-        decisions: [
-            { title: "Optimize total trip value", text: "Recommendations consider product prices alongside driving time, distance, and estimated gas cost—not price alone." },
-            { title: "Connect meals to the list", text: "Recipe import and an Azure OpenAI assistant help users move from meal ideas to ingredients and a usable shopping list in one flow." },
-            { title: "Adapt when deployment was blocked", text: "After licensing prevented publishing the ArcGIS Pro model as a web tool, the team identified a path using ArcGIS routing services and the Maps SDK." }
-        ],
-        features: ["Manual shopping lists and recipe import", "Cross-store grocery price comparison", "Routes based on savings, time, distance, and gas", "Nearby deals and preference-based recommendations", "AI shopping and meal-planning assistant"],
-        constraints: ["Reliable real-time grocery pricing was not available across retailers", "ArcGIS licensing blocked deployment of the original ModelBuilder workflow", "Mobile emulators and multi-technology integration consumed sprint time", "The proof of concept used a limited Redlands, California service area"],
-        outcome: "Built a functional proof of concept combining grocery planning, hosted product data, geographic analysis, AI assistance, and multi-store route optimization. CARTograph earned second place at the Esri hackathon.",
-        reflection: "The project reinforced that a technically exciting feature only matters when it stays convenient for the user. It also showed how strongly product storytelling, frontend systems, and geographic analysis depend on one another.",
-        nextSteps: ["Integrate live grocery prices and traffic", "Expand beyond Redlands, California", "Personalize budgeting and meal-planning support", "Explore shared savings goals and social challenges", "Release CARTograph as a production mobile app"]
-    }
+  {
+    name: 'CARTograph',
+    note: 'Esri hackathon · 2nd place',
+    summary: 'Is a cheaper grocery store worth the extra drive? I designed a way to compare the cost of a shopping list with the time and gas it takes to get there.',
+    figmaLink: 'https://www.figma.com/design/XistMiifyOV3QTsQ6Caufa/cartograph?node-id=0-1&p=f&t=yQQsfgHBFYQhmXn6-0',
+    link: 'https://devpost.com/software/cartograph',
+    intro: 'I designed the mobile app for our Esri hackathon team. My teammates built the routing tools, the shopping assistant and the price comparison behind it.',
+    story: [
+      {
+        title: 'Would you make a second stop?',
+        paragraphs: [
+          'Say the milk is cheaper across town. If you’re already headed that way, you might pick it up there. If you have to drive another twenty minutes, you might skip it. A list of stores sorted by price can’t tell you much about that choice.',
+          'I started by mapping out how someone goes from a grocery list to a route. The awkward part was switching between store prices and a map while trying to remember which items were cheaper where.'
+        ]
+      },
+      {
+        title: 'Why the map sits next to the prices',
+        paragraphs: [
+          'On the home screen, you can build a list or import a recipe. I put recent trips just below the map so you can start with last week’s groceries when you’re buying the same things again.',
+          'In the map view, each store has a distance and an estimated savings amount. You can see where the store is while you compare the numbers. That’s the moment I wanted to make easier.'
+        ]
+      },
+      {
+        title: 'What we could test in Redlands',
+        paragraphs: [
+          'Our team built a working demo for Redlands, California, and placed second at the Esri hackathon. We used a sample of grocery prices because we couldn’t get reliable live prices from every store.',
+          'The part I’d test next is the recommendation itself. I’d give shoppers the same list and two routes, then ask which one they’d take. I’m curious how much they’d need to save before an extra stop felt worthwhile.'
+        ]
+      }
+    ]
+  },
+  {
+    name: 'ClassMail',
+    note: 'Two-week design project · Team of five',
+    summary: 'A lab report reminder can get buried between campus newsletters. I helped design an inbox where students can check what’s due without opening every message.',
+    figmaLink: 'https://www.figma.com/proto/FLob460o8DWzCK0HrIhopz/Minimum-Viable-Product?node-id=1-6&t=cwzKIRnFokg0UOys-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A5',
+    figmaEmbed: 'https://embed.figma.com/proto/FLob460o8DWzCK0HrIhopz/Minimum-Viable-Product?node-id=1-6&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A5&embed-host=share',
+    intro: 'Five of us spent two weeks designing a student inbox. I worked on the dashboard, using our survey responses to figure out which details students needed to see before opening a message.',
+    story: [
+      {
+        title: 'Where did I see that due date?',
+        paragraphs: [
+          'A professor might post an assignment in Canvas and send a reminder by email. A few days later, you remember the reminder, but you still have to figure out where to look for the deadline.',
+          'In our survey, 62.5% of students said they sometimes or often missed important messages or deadlines. That made us look closely at what the subject line leaves out.'
+        ]
+      },
+      {
+        title: 'Following one lab report',
+        paragraphs: [
+          'Take the BIO101 lab report in the prototype. In All Mail, it sits right above a campus newsletter. We put the due date under the assignment title so you can tell at a glance that it’s due Wednesday.',
+          'Tap Deadlines and the newsletters drop out. Open the report and you’ll see how many days you have left, the late policy and a link back to Canvas. That’s where you’d still turn in the work.'
+        ]
+      },
+      {
+        title: 'Would students actually check it?',
+        paragraphs: [
+          'In our survey, 87.5% of respondents said they could see themselves using ClassMail. We finished with a clickable Figma prototype. We still had to find out whether it helped anyone catch a deadline they would have missed.',
+          'I’d start by asking students to find the next assignment due in a crowded inbox, without pointing out the filters. I’d watch whether they noticed the date in the message list or went straight to Deadlines.'
+        ]
+      }
+    ]
+  }
 ];
 
-const caseStudyOrder = ["CARTograph", "ClassMail"];
-const visibleCaseStudies = caseStudies
-    .sort((a, b) => caseStudyOrder.indexOf(a.name) - caseStudyOrder.indexOf(b.name));
-
-const studyHighlights = {
-  CARTograph: {
-    status: 'Functional proof of concept',
-    problem: 'Grocery savings are hard to judge when prices, lists, and driving costs live in separate tools.',
-    contribution: 'I mapped the mobile shopping flow and designed the Figma interface. Teammates developed the engineering, AI, and GIS components.',
-    result: 'Our team built a functional proof of concept and earned second place at the Esri hackathon.',
-    before: 'Build a list → compare retailer prices → plan the trip separately.',
-    after: 'Create a list → compare stores → choose a route with cost and travel in view.',
-    signal: 'Reviewing the shopping workflow showed that lower grocery prices can come with extra travel costs. Team feedback helped prioritize a complete shopping flow.',
-    response: 'I connected list building, price comparison, and route selection in one mobile flow so shoppers could weigh the whole trip.',
-    validation: 'The documented result is a team proof of concept and hackathon award. Production release, live pricing, and shopper usability testing are not established outcomes.'
-  },
-  ClassMail: {
-    status: 'Interactive MVP prototype',
-    problem: 'Students track academic messages and deadlines across email, Canvas, calendars, and other portals.',
-    contribution: 'I helped translate team research and shared student experiences into the academic dashboard and interactive MVP prototype.',
-    result: 'We completed the core-feature design in two weeks. In the concept survey, 87.5% of respondents could see themselves using ClassMail.',
-    before: 'Check email → check Canvas → check calendars → piece together what needs attention.',
-    after: 'Open one dashboard → filter by class, urgency, or deadline → act on the relevant message.',
-    signal: 'In our team survey, 62.5% of respondents used multiple platforms, and 62.5% sometimes or often missed messages or deadlines.',
-    response: 'We proposed a central dashboard with class, urgency, and deadline filters to make the next action easier to identify.',
-    validation: 'These percentages describe the concept survey, not prototype usability results. Student usability testing and integration validation are next steps.'
-  }
-};
-
-const Projects = ({ theme = 'dark' }) => {
+const Projects = () => {
     const [selectedStudy, setSelectedStudy] = useState(() => caseStudies.find(study => window.location.hash === '#projects/' + study.name.toLowerCase()) || null);
     const dismissStudy = React.useCallback(() => {
       setSelectedStudy(null);
@@ -200,7 +168,7 @@ const Projects = ({ theme = 'dark' }) => {
         const dialog = dialogRef.current;
         const site = document.querySelector('.atmosphere-site');
         site?.setAttribute('inert', '');
-        dialog?.querySelector('button')?.focus();
+        dialog?.querySelector('button')?.focus({preventScroll:true});
         const closeOnEscape = (event) => {
             if (event.key === "Escape") { dismissStudy(); }
             if (event.key === "Tab" && dialog) {
@@ -229,21 +197,18 @@ const Projects = ({ theme = 'dark' }) => {
       <div className="projContent">
         <div className="folio">
           <h1 id="projects-title" tabIndex={-1}>Projects</h1>
-          {visibleCaseStudies.map(study => {
-            const grocery = study.name === 'CARTograph';
+          {caseStudies.map(study => {
             return <article className="feature-story" key={study.name}>
               <div className="feature-copy">
-                <span className="folio-note">{grocery ? 'Hackathon · 2nd place' : 'Design prototype · 2 weeks'}</span>
+                <span className="folio-note">{study.note}</span>
                 <h2>{study.name}</h2>
-                <p>{grocery
-                  ? 'Is a cheaper grocery store worth the extra drive? I designed the shopping flow that lets people compare prices and plan a route before they leave home.'
-                  : 'Students were missing deadlines scattered across email and Canvas. I helped design a dashboard that groups messages by class and puts upcoming deadlines in view.'}</p>
+                <p>{study.summary}</p>
                 <button type="button" aria-label={'View '+study.name+' project'} onClick={()=>{
                   setSelectedStudy(study);
                   window.history.replaceState(null,'','#projects/'+study.name.toLowerCase());
                 }}>Read case study <span aria-hidden="true">→</span></button>
               </div>
-              <div className="feature-art">{grocery ? <PhoneGroup/> : <img src={study.image} alt="ClassMail student illustration"/>}</div>
+              <div className="feature-art"><PhoneGroup name={study.name}/></div>
             </article>;
           })}
           <h2 className="more-title">More projects</h2>
@@ -259,7 +224,7 @@ const Projects = ({ theme = 'dark' }) => {
             </div>
           </details>)}
         </div>
-            {selectedStudy && createPortal(<CaseStudyReader ref={dialogRef} study={selectedStudy} highlights={studyHighlights[selectedStudy.name]} onClose={dismissStudy} />, document.body)}
+            {selectedStudy && createPortal(<CaseStudyReader ref={dialogRef} study={selectedStudy} onClose={dismissStudy} />, document.body)}
         </div>
     </section>
     );
