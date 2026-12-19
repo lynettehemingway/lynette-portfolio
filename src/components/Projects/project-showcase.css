@@ -130,3 +130,13 @@
   max-height:none;
   border-radius:0;
 }
+
+.case-phone .closet-screen{position:absolute;inset:2% 4%;border-radius:14% / 7%;overflow:hidden;background:#faf9f6;pointer-events:none}
+.closet-screen iframe{display:block;width:402px;height:874px;max-width:none;border:0;transform-origin:top left}
+.atmosphere-site.figma-site #projects .folio .feature-copy button{
+  border:1px solid #ccccbc66;border-radius:30px;padding:8px 18px;font-size:14px;
+  background:#1a1b19;color:#eeeae1;transition:color .2s,background .2s;
+}
+.atmosphere-site.figma-site #projects .folio .feature-story:hover button{
+  background:#d9dfcb;color:#20251c;
+}

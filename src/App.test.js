@@ -41,11 +41,11 @@ test('legacy quiz links fall back to the portfolio',()=>{
  expect(screen.queryByText('quizzes.exe')).not.toBeInTheDocument();
  expect(screen.queryByText('now_playing.mp3')).not.toBeInTheDocument();
 });
-test('projects lead with two case studies and expand other work in place',()=>{
+test('projects lead with three case studies and expand other work in place',()=>{
  window.history.replaceState(null,'','#projects');
  render(<App/>);
  expect(screen.getByRole('heading',{name:'Projects'})).toBeInTheDocument();
- expect(screen.getAllByRole('button',{name:/^View .* project$/})).toHaveLength(2);
+ expect(screen.getAllByRole('button',{name:/^View .* project$/})).toHaveLength(3);
  expect(screen.getAllByRole('img',{name:/ClassMail/})).toHaveLength(3);
  expect(screen.queryByLabelText('Project desktop')).not.toBeInTheDocument();
  const entry=screen.getByText('PicklePortal').closest('details');

@@ -12,6 +12,11 @@ const screens = {
     {image:homeScreen, label:'Home with map preview and recent activity', framed:true, preview:true},
     {image:mapScreen, label:'Map and nearby stores'}
   ],
+  'Digital Closet': [
+    {route:'home',label:'Home'},
+    {route:'closet',label:'My Closet'},
+    {route:'looks',label:'Saved looks'}
+  ],
   ClassMail: [
     {view:'mail', label:'All Mail'},
     {view:'deadlines', label:'Deadlines'},
@@ -19,11 +24,27 @@ const screens = {
   ]
 };
 
+function ClosetPreview({route,label}) {
+  const frame = React.useRef(null);
+  useEffect(()=>{
+    const el = frame.current;
+    const resize = new ResizeObserver(([entry])=>{
+      el.style.transform = 'scale('+entry.contentRect.width/402+')';
+    });
+    resize.observe(el.parentElement);
+    return ()=>resize.disconnect();
+  },[]);
+  return <div className="closet-screen" inert="">
+    <iframe ref={frame} title={'Digital Closet '+label} tabIndex={-1} loading="lazy"
+      src={'https://dressing-room-theta.vercel.app/#'+route}/>
+  </div>;
+}
+
 export function PhoneGroup({name}) {
   return <div className="case-cover-phones">
-    {screens[name].map(({view, image, label, framed, preview}) =>
+    {screens[name].map(({route, view, image, label, framed, preview}) =>
       <div key={label} className={'case-phone' + (framed ? ' case-phone--framed' : '')}>
-        {view
+        {route ? <ClosetPreview route={route} label={label}/> : view
           ? <ClassMailScreen view={view} label={name+' '+label}/>
           : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading="lazy"/>}
         {!framed && <span aria-hidden="true"/>}
@@ -33,8 +54,8 @@ export function PhoneGroup({name}) {
 }
 
 function DesignLink({study}) {
-  return <a href={study.figmaLink} target="_blank" rel="noopener noreferrer">
-    {study.figmaEmbed ? 'Try the prototype' : 'View in Figma'} <ArrowUpRight size={16}/>
+  return <a href={study.site || study.figmaLink} target="_blank" rel="noopener noreferrer">
+    {study.site ? 'Open The Dressing Room' : study.figmaEmbed ? 'Try the prototype' : 'View in Figma'} <ArrowUpRight size={16}/>
   </a>;
 }
 

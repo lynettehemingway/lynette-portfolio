@@ -1,3 +1,4 @@
+import koi from './assets/koi.png';
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {List, X} from '@phosphor-icons/react';
 import TypewriterName from './components/TypewriterName';
@@ -46,7 +47,7 @@ export default function App() {
   return <div className={`pond-site figma-site atmosphere-site figma-site--${pageClass}`} data-theme="dark">
     <button ref={menuButton} className="sky-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="portfolio-navigation" onClick={() => setMenuOpen(value => !value)} onKeyDown={closeMenu}>{menuOpen ? <X size={26} /> : <List size={26} />}</button>
     <aside className={`portfolio-sidebar${menuOpen ? ' is-open' : ''}`} onKeyDown={closeMenu}>
-      <nav id="portfolio-navigation" aria-label="Main navigation" onClick={() => setMenuOpen(false)}>{pages.filter(item => page !== 'home' || item !== 'home').map(item => <a key={item} href={`#${item}`} aria-label={item[0].toUpperCase() + item.slice(1)} aria-current={(page === item || (page === 'project-journal' && item === 'projects')) ? 'page' : undefined}><span>{item}</span><span className="nav-direction" aria-hidden="true">↗</span></a>)}</nav>
+      <nav id="portfolio-navigation" aria-label="Main navigation" onClick={() => setMenuOpen(false)}><a className="koi-home" href="#home" aria-label="Home" aria-current={page==='home'?'page':undefined}><img src={koi} alt=""/></a>{pages.slice(1).map(item => <a key={item} href={`#${item}`} aria-label={item[0].toUpperCase() + item.slice(1)} aria-current={(page === item || (page === 'project-journal' && item === 'projects')) ? 'page' : undefined}><span>{item}</span><span className="nav-direction" aria-hidden="true">↗</span></a>)}</nav>
     </aside>
     <main id="page-content" className={`portfolio-page portfolio-page--${pageClass}`} ref={heading} tabIndex={-1} key={page}>
       {page === 'home' && <div className="home-scene starfield-home">

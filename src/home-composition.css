@@ -37,3 +37,24 @@ html.atmosphere-active .project-expanded .expanded-image{width:100%;height:auto;
  .atmosphere-site .starfield-role{margin-top:14px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.binary-tree .binary-tree-canopy{animation:none}}
+
+.atmosphere-site.figma-site #portfolio-navigation {
+  display:flex;position:absolute;inset:16px 0 auto;align-items:center;justify-content:center;
+  gap:clamp(22px,3vw,42px);padding:0;transform:none;flex-direction:row;
+}
+.atmosphere-site.figma-site #portfolio-navigation a:nth-child(n) {
+  background:none;border:none;min-width:0;min-height:44px;padding:0;gap:10px;
+  position:relative;inset:auto;transform:none;color:#c6c3bb;font-size:15px;
+}
+.atmosphere-site.figma-site #portfolio-navigation a:is(:hover,[aria-current]){color:#fff}
+#portfolio-navigation .nav-direction{transition:translate .2s}
+#portfolio-navigation a:hover .nav-direction{translate:2px -2px}
+#portfolio-navigation .koi-home{width:56px;height:56px;overflow:hidden}
+#portfolio-navigation .koi-home img{width:76px;max-width:none;position:absolute;top:-16px;left:-10px;transition:rotate .3s}
+#portfolio-navigation .koi-home:hover img{rotate:-12deg}
+.atmosphere-site.figma-site .sky-menu-toggle{display:none}
+@media(max-width:700px){
+ .atmosphere-site.figma-site[data-theme] .portfolio-sidebar{display:block;visibility:visible;transform:none;opacity:1}
+ .atmosphere-site.figma-site #portfolio-navigation{inset:6px 0 auto;gap:clamp(9px,4vw,22px)}
+ .atmosphere-site.figma-site #portfolio-navigation a:nth-child(n){font-size:13px;gap:4px}
+}

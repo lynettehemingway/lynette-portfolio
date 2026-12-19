@@ -15,17 +15,9 @@ import db from "../../assets/db.png";
 import cc from "../../assets/cc.png";
 import uweather from "../../assets/uweather.png";
 import pickle from "../../assets/pickleportal.png";
-import digitalCloset from "../../assets/dressing-room-logo.png";
+
 
 const projects = [
-    {
-        name: "Digital Closet",
-        description: "The Dressing Room: a digital wardrobe for organizing clothes, recreating inspiration looks, and saving outfits.",
-        skills: ["Product Design", "Outfit Planning", "React"],
-        image: digitalCloset,
-        imageFit: "cover",
-        liveLink: "https://dressing-room-theta.vercel.app/#home",
-    },
     {
         name: "NaviGator",
         description: "UF's autonomous maritime system, built with the Machine Intelligence Laboratory.",
@@ -120,6 +112,25 @@ const caseStudies = [
     ]
   },
   {
+    name: 'Digital Closet',
+    slug: 'digital-closet',
+    note: 'The Dressing Room · Sole designer',
+    summary: 'I designed The Dressing Room from start to finish. It lets you recreate an outfit you’ve saved using clothes you already own.',
+    site: 'https://dressing-room-theta.vercel.app/',
+    intro: 'I designed every screen in The Dressing Room, from adding the first piece of clothing to saving a complete outfit.',
+    story: [
+      {title: 'Starting with a photo', paragraphs: [
+        'Sometimes you know exactly how you want an outfit to feel, but you don’t own the pieces in the photo. I put “Recreate a look” at the top of Home so you can start with that photo and look for a match in your closet.'
+      ]},
+      {title: 'What I own and what I want', paragraphs: [
+        'I kept the wishlist separate from the closet. When I’m putting an outfit together, I want to know what I can actually wear today. If I’m missing a piece, I can save it for later.'
+      ]},
+      {title: 'An outfit worth repeating', paragraphs: [
+        'I wanted saved looks to be easy to recognize without opening each one. The previews show the pieces together, so you can pick out a familiar combination by its shapes and colors.'
+      ]}
+    ]
+  },
+  {
     name: 'ClassMail',
     note: 'Two-week design project · Team of five',
     summary: 'A lab report reminder can get buried between campus newsletters. I helped design an inbox where students can check what’s due without opening every message.',
@@ -153,7 +164,7 @@ const caseStudies = [
 ];
 
 const Projects = () => {
-    const [selectedStudy, setSelectedStudy] = useState(() => caseStudies.find(study => window.location.hash === '#projects/' + study.name.toLowerCase()) || null);
+    const [selectedStudy, setSelectedStudy] = useState(() => caseStudies.find(study => window.location.hash === '#projects/' + (study.slug || study.name.toLowerCase())) || null);
     const dismissStudy = React.useCallback(() => {
       setSelectedStudy(null);
       if (window.location.hash.startsWith('#projects/')) window.history.replaceState(null, '', '#projects');
@@ -205,7 +216,7 @@ const Projects = () => {
                 <p>{study.summary}</p>
                 <button type="button" aria-label={'View '+study.name+' project'} onClick={()=>{
                   setSelectedStudy(study);
-                  window.history.replaceState(null,'','#projects/'+study.name.toLowerCase());
+                  window.history.replaceState(null,'','#projects/'+(study.slug || study.name.toLowerCase()));
                 }}>Read case study <span aria-hidden="true">→</span></button>
               </div>
               <div className="feature-art"><PhoneGroup name={study.name}/></div>
