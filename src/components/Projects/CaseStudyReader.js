@@ -1,5 +1,4 @@
 import React, {forwardRef, useEffect} from 'react';
-import {ArrowLeft, ArrowUpRight} from '@phosphor-icons/react';
 import mapScreen from '../../assets/cartograph/map.png';
 import loginScreen from '../../assets/cartograph/login.png';
 import homeScreen from '../../assets/cartograph/home-preview.png';
@@ -55,7 +54,7 @@ export function PhoneGroup({name}) {
 
 function DesignLink({study}) {
   return <a href={study.site || study.figmaLink} target="_blank" rel="noopener noreferrer">
-    {study.site ? 'Open The Dressing Room' : study.figmaEmbed ? 'Try the prototype' : 'View in Figma'} <ArrowUpRight size={16}/>
+    {study.site ? 'Open The Dressing Room' : study.figmaEmbed ? 'Try the prototype' : 'View in Figma'}
   </a>;
 }
 
@@ -68,7 +67,7 @@ const CaseStudyReader = forwardRef(function CaseStudyReader({study, onClose}, re
 
   return <section className="study-reader" role="dialog" aria-modal="true" aria-labelledby="case-reader-title" ref={ref} tabIndex={-1}>
     <nav className="case-reader-nav" aria-label="Case study navigation">
-      <button type="button" onClick={onClose}><ArrowLeft size={17}/> All projects</button>
+      <button type="button" onClick={onClose}>All projects</button>
       <DesignLink study={study}/>
     </nav>
     <article className="case-reader-article">
@@ -89,8 +88,8 @@ const CaseStudyReader = forwardRef(function CaseStudyReader({study, onClose}, re
         </section>
       )}
       <footer className="case-reader-footer">
-        <button type="button" onClick={onClose}><ArrowLeft size={16}/> All projects</button>
-        {study.link ? <a href={study.link} target="_blank" rel="noopener noreferrer">See the hackathon entry <ArrowUpRight size={16}/></a> : <DesignLink study={study}/>}
+        <button type="button" onClick={onClose}>All projects</button>
+        {study.link ? <a href={study.link} target="_blank" rel="noopener noreferrer">See the hackathon entry </a> : <DesignLink study={study}/>}
       </footer>
     </article>
   </section>;

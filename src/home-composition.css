@@ -47,16 +47,21 @@ html.atmosphere-active .project-expanded .expanded-image{width:100%;height:auto;
   position:relative;inset:auto;transform:none;color:#c6c3bb;font-size:15px;
 }
 .atmosphere-site.figma-site #portfolio-navigation a:is(:hover,[aria-current]){color:#fff}
-#portfolio-navigation .nav-direction{transition:translate .2s}
-#portfolio-navigation a:hover .nav-direction{translate:2px -2px}
-#portfolio-navigation .koi-home{width:56px;height:56px;overflow:hidden}
-#portfolio-navigation .koi-home img{width:76px;max-width:none;position:absolute;top:-16px;left:-10px;transition:rotate .3s}
-#portfolio-navigation .koi-home:hover img{rotate:-12deg}
-.atmosphere-site.figma-site .sky-menu-toggle{display:none}
+
+.atmosphere-site.figma-site .sky-menu-toggle {display:none}
+.atmosphere-site.figma-site #portfolio-navigation a:nth-child(n) {
+  width:auto;flex-direction:row;transition:color .18s;
+}
+.atmosphere-site.figma-site #portfolio-navigation a[aria-current]::after {
+  content:"";position:absolute;bottom:4px;left:0;right:0;height:1px;background:#bce6c0;
+}
+.atmosphere-site.figma-site #portfolio-navigation a:is(:hover,:focus-visible,[aria-current]),
+.atmosphere-site.figma-site .portfolio-page :is(a,button,summary):is(:hover,:focus-visible),
+.study-reader :is(a,button,summary):is(:hover,:focus-visible) {
+  color:#bce6c0!important;
+}
 @media(max-width:700px){
  .atmosphere-site.figma-site[data-theme] .portfolio-sidebar{display:block;visibility:visible;transform:none;opacity:1}
- .atmosphere-site.figma-site #portfolio-navigation{inset:6px 0 auto;gap:clamp(9px,4vw,22px)}
- .atmosphere-site.figma-site #portfolio-navigation a:nth-child(n){font-size:13px;gap:4px}
+ .atmosphere-site.figma-site #portfolio-navigation{inset:10px 0 auto;gap:clamp(16px,6vw,32px)}
+ .atmosphere-site.figma-site #portfolio-navigation a:nth-child(n){font-size:14px;height:44px}
 }
-#portfolio-navigation .koi-home img{display:block;height:auto;filter:none;transform:none;top:-22px}
-.atmosphere-site.figma-site #portfolio-navigation a:not(.koi-home){width:auto;flex-direction:row}

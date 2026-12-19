@@ -114,7 +114,7 @@ const caseStudies = [
   {
     name: 'Digital Closet',
     slug: 'digital-closet',
-    note: 'The Dressing Room · Sole designer',
+    note: 'The Dressing Room',
     summary: 'I designed The Dressing Room from start to finish. It lets you recreate an outfit you’ve saved using clothes you already own.',
     site: 'https://dressing-room-theta.vercel.app/',
     intro: 'I designed every screen in The Dressing Room, from adding the first piece of clothing to saving a complete outfit.',
@@ -217,7 +217,7 @@ const Projects = () => {
                 <button type="button" aria-label={'View '+study.name+' project'} onClick={()=>{
                   setSelectedStudy(study);
                   window.history.replaceState(null,'','#projects/'+(study.slug || study.name.toLowerCase()));
-                }}>Read case study <span aria-hidden="true">→</span></button>
+                }}>Read case study</button>
               </div>
               <div className="feature-art"><PhoneGroup name={study.name}/></div>
             </article>;
@@ -229,7 +229,7 @@ const Projects = () => {
               <img loading="lazy" src={project.image} alt={project.name+' preview'}/>
               <div><p>{project.description}</p>
                 <a href={project.liveLink || project.githubLink} target="_blank" rel="noopener noreferrer">
-                  {project.liveLink ? 'Visit website' : 'View on GitHub'} ↗
+                  {project.liveLink ? 'Visit website' : 'View on GitHub'}
                 </a>
               </div>
             </div>
