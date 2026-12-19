@@ -141,3 +141,19 @@
   color:#bce6c0;border-color:currentColor;
 }
 .case-cover-phones .closet-screen + span{display:none}
+
+.feature-copy button:after{content:none}
+.feature-story:hover .feature-art{translate:none}
+.phone-state{position:absolute;inset:0;animation:phone-screen-enter .32s ease-out}
+.case-cover-phones .phone-state>span{display:block;position:absolute;top:3%;height:3%;width:28%;left:36%;border-radius:999px;background:#080808}
+.case-cover-phones .phone-state .closet-screen + span{display:none}
+#projects .folio button.phone-next {
+  position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;
+  border-radius:inherit;padding:0;
+}
+#projects .folio button.phone-next:focus-visible{outline:2px solid #bce6c0;outline-offset:-3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .case-cover-phones .project-phone:hover{translate:0 -9px}
+}
+@keyframes phone-screen-enter{from{opacity:.15;translate:10% 0}to{opacity:1;translate:0}}
+@media(prefers-reduced-motion:reduce){.phone-state{animation:none}}

@@ -39,16 +39,32 @@ function ClosetPreview({route,label}) {
   </div>;
 }
 
-export function PhoneGroup({name}) {
-  return <div className="case-cover-phones">
-    {screens[name].map(({route, view, image, label, framed, preview}) =>
-      <div key={label} className={'case-phone' + (framed ? ' case-phone--framed' : '')}>
-        {route ? <ClosetPreview route={route} label={label}/> : view
-          ? <ClassMailScreen view={view} label={name+' '+label}/>
-          : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading="lazy"/>}
-        {!framed && <span aria-hidden="true"/>}
+function Phone({name, initialScreen, interactive}) {
+  const [index, setIndex] = React.useState(initialScreen);
+  const states = screens[name];
+  const {route, view, image, label, framed, preview} = states[index];
+  const next = (index + 1) % states.length;
+  const contents = <>
+    {route ? <ClosetPreview route={route} label={label}/> : view
+      ? <ClassMailScreen view={view} label={name+' '+label}/>
+      : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading="lazy"/>}
+    {!framed && <span aria-hidden="true"/>}
+  </>;
+  const className = 'case-phone' + (framed ? ' case-phone--framed' : '');
+  return interactive
+    ? <div className={className + ' project-phone'}>
+        <div className="phone-state" key={index}>{contents}</div>
+        <button type="button" className="phone-next"
+          aria-label={name + ': ' + label + '. Show ' + states[next].label}
+          onClick={() => setIndex(current => (current + 1) % states.length)}/>
       </div>
-    )}
+    : <div className={className}>{contents}</div>;
+}
+
+export function PhoneGroup({name, interactive = false}) {
+  return <div className="case-cover-phones">
+    {screens[name].map(({label}, index) =>
+      <Phone key={label} name={name} initialScreen={index} interactive={interactive}/>)}
   </div>;
 }
 

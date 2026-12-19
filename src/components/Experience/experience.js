@@ -50,7 +50,7 @@ const roles = [
 ];
 
 export default function Experience() {
-    const [activeRole, setActiveRole] = useState(roles.length - 1);
+    const [activeRole, setActiveRole] = useState(() => roles.findIndex(role => role.company === "Esri"));
     useEffect(() => {
       const tab = document.getElementById('work-tab-' + activeRole);
       const timeline = tab?.closest('.work-timeline');

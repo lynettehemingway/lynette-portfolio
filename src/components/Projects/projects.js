@@ -219,7 +219,7 @@ const Projects = () => {
                   window.history.replaceState(null,'','#projects/'+(study.slug || study.name.toLowerCase()));
                 }}>Read case study</button>
               </div>
-              <div className="feature-art"><PhoneGroup name={study.name}/></div>
+              <div className="feature-art"><PhoneGroup name={study.name} interactive/></div>
             </article>;
           })}
           <h2 className="more-title">More projects</h2>
