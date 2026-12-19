@@ -58,3 +58,5 @@ html.atmosphere-active .project-expanded .expanded-image{width:100%;height:auto;
  .atmosphere-site.figma-site #portfolio-navigation{inset:6px 0 auto;gap:clamp(9px,4vw,22px)}
  .atmosphere-site.figma-site #portfolio-navigation a:nth-child(n){font-size:13px;gap:4px}
 }
+#portfolio-navigation .koi-home img{display:block;height:auto;filter:none;transform:none;top:-22px}
+.atmosphere-site.figma-site #portfolio-navigation a:not(.koi-home){width:auto;flex-direction:row}

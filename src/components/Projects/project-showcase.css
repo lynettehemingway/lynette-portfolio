@@ -140,3 +140,4 @@
 .atmosphere-site.figma-site #projects .folio .feature-story:hover button{
   background:#d9dfcb;color:#20251c;
 }
+.case-cover-phones .closet-screen + span{display:none}
