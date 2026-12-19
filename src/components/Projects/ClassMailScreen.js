@@ -72,6 +72,7 @@ function Assignment() {
 
 export default function ClassMailScreen({view,label}) {
   const detail = view === 'report';
+  const classes = view === 'classes';
   const filtered = view === 'deadlines';
   return <svg className="mail-screen" viewBox="0 0 268 582" role="img" aria-label={label} fontFamily="Arial, sans-serif" fontSize="9" fill="#151515">
     <rect width="268" height="582" fill="white"/>
@@ -86,15 +87,15 @@ export default function ClassMailScreen({view,label}) {
     {detail ? <Assignment/> : <>
       <path d="M226 49h16M229 53h10M232 57h4" stroke="#222" strokeWidth="1.8"/>
       {['All Mail','Classes','Deadlines','Other'].map((tab,i)=>{
-        const active = i === (filtered?2:0);
+        const active = i === (filtered?2:classes?1:0);
         const width = [58,42,49,34][i];
         return <g key={tab} transform={'translate('+[20,82,128,181][i]+' 76)'}>
           <rect width={width} height="25" rx="13" fill={active?'#897aff':'#ececec'}/>
           <text x={width/2} y="16" textAnchor="middle" fill={active?'white':'#555'} fontSize="8.5">{tab}</text>
         </g>;
       })}
-      {!filtered && <g><rect x="20" y="118" width="230" height="35" rx="18" fill="#ebeaff"/><text x="34" y="139">2 New Deadlines</text><text x="198" y="139">See More</text></g>}
-      {(filtered?deadlines:inbox).map((row,i)=><Message key={i} row={row} offset={(filtered?121:168)+i*61} highlight={filtered && i<2}/>)}
+      {!filtered && !classes && <g><rect x="20" y="118" width="230" height="35" rx="18" fill="#ebeaff"/><text x="34" y="139">2 New Deadlines</text><text x="198" y="139">See More</text></g>}
+      {(classes?[lab,paper,exam]:filtered?deadlines:inbox).map((row,i)=><Message key={i} row={row} offset={(filtered||classes?121:168)+i*61} highlight={filtered && i<2}/>)}
       <g transform="translate(227 525)">
         <circle r="23" fill="#cfc8ff"/>
         <path d="M-2 10H-9V-11H1L7 -5H1V-11M0 11l2 -5 8 -8 3 3-8 8Z" stroke="#161616" strokeWidth="2" fill="none"/>

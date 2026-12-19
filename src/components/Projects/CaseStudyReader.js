@@ -2,6 +2,11 @@ import React, {forwardRef, useEffect} from 'react';
 import mapScreen from '../../assets/cartograph/map.png';
 import loginScreen from '../../assets/cartograph/login.png';
 import homeScreen from '../../assets/cartograph/home-preview.png';
+import deals from '../../assets/cartograph/nearby-deals.jpg';
+import closetHome from '../../assets/closet/home.jpg';
+import clothes from '../../assets/closet/clothes.jpg';
+import wishlist from '../../assets/closet/wishlist.jpg';
+import closetItem from '../../assets/closet/item.jpg';
 import ClassMailScreen from './ClassMailScreen';
 import './case-study-reader.css';
 
@@ -12,107 +17,75 @@ const screens = {
     {image:mapScreen, label:'Map and nearby stores'}
   ],
   'Digital Closet': [
-    {route:'home',label:'Home'},
-    {route:'closet',label:'My Closet'},
-    {route:'looks',label:'Saved looks'}
+    {image:closetHome,label:'Home', hasIsland:true},
+    {image:clothes,label:'My Clothes', hasIsland:true},
+    {image:closetItem,label:'Levi Dad Jeans details', hasIsland:true}
   ],
   ClassMail: [
     {view:'mail', label:'All Mail'},
     {view:'deadlines', label:'Deadlines'},
-    {view:'report', label:'BIO101 lab report'}
+    {view:'classes', label:'Classes'}
   ]
 };
 
-function ClosetPreview({route,label}) {
-  const frame = React.useRef(null);
-  useEffect(()=>{
-    const el = frame.current;
-    const resize = new ResizeObserver(([entry])=>{
-      el.style.transform = 'scale('+entry.contentRect.width/402+')';
-    });
-    resize.observe(el.parentElement);
-    return ()=>resize.disconnect();
-  },[]);
-  return <div className="closet-screen" inert="">
-    <iframe ref={frame} title={'Digital Closet '+label} tabIndex={-1} loading="lazy"
-      src={'https://dressing-room-theta.vercel.app/#'+route}/>
-  </div>;
-}
-
-// Positions are percentages of the visible device, in the order of its screens.
-const demoTaps = {
-  CARTograph: [[51,46], [50,56], null],
-  'Digital Closet': [[38,94], [86,94], null],
-  ClassMail: [[58,17], [46,28], null]
+const demos = {
+  CARTograph: {point:[26,29], result:{image:deals,label:'Nearby Deals'}},
+  'Digital Closet': {point:[51,11], result:{image:wishlist,label:'Wishlist',hasIsland:true}},
+  ClassMail: {point:[48,26], result:{view:'report',label:'BIO101 lab report'}}
 };
 
-function Phone({name, initialScreen, interactive}) {
-  const [index, setIndex] = React.useState(initialScreen);
-  const [tapping, setTapping] = React.useState(false);
+function Phone({name, screen, featured, demo}) {
+  const [phase, setPhase] = React.useState('initial');
   const device = React.useRef(null);
-  const states = screens[name];
-
   useEffect(()=>{
-    if (!interactive) return;
+    if (!demo) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer;
-    let visible = false;
-    let screen = initialScreen;
-    function play() {
-      const point = demoTaps[name][screen];
-      setTapping(Boolean(point));
-      timer = window.setTimeout(()=>{
-        screen = (screen + 1) % states.length;
-        setTapping(false);
-        setIndex(screen);
-        timer = window.setTimeout(play, 3250);
-      }, point ? 750 : 900);
-    }
-    function sync() {
-      window.clearTimeout(timer);
-      setTapping(false);
-      if (motion.matches) setIndex(initialScreen);
-      if (visible && !document.hidden && !motion.matches) {
-        timer = window.setTimeout(play, 1900 + initialScreen * 620);
-      }
-    }
+    let tapTimer;
+    let finishTimer;
+    let played = false;
     const observer = new IntersectionObserver(([entry])=>{
-      visible = entry.isIntersecting;
-      sync();
-    }, {threshold:.45});
+      window.clearTimeout(tapTimer);
+      window.clearTimeout(finishTimer);
+      if (played || motion.matches) return;
+      if (!entry.isIntersecting) {
+        setPhase('initial');
+        return;
+      }
+      tapTimer = window.setTimeout(()=>{
+        setPhase('tap');
+        finishTimer = window.setTimeout(()=>{
+          played = true;
+          setPhase('done');
+          observer.disconnect();
+        }, 750);
+      }, 1350);
+    }, {threshold:.6});
     observer.observe(device.current);
-    motion.addEventListener('change',sync);
-    document.addEventListener('visibilitychange',sync);
     return ()=>{
       observer.disconnect();
-      window.clearTimeout(timer);
-      motion.removeEventListener('change',sync);
-      document.removeEventListener('visibilitychange',sync);
+      window.clearTimeout(tapTimer);
+      window.clearTimeout(finishTimer);
     };
-  },[interactive, initialScreen, name, states]);
+  },[demo]);
 
-  const {route, view, image, label, framed, preview} = states[index];
-  const point = demoTaps[name][index];
+  const {view,image,label,framed,preview,hasIsland} = phase === 'done' ? demo.result : screen;
   const contents = <>
-    {route ? <ClosetPreview route={route} label={label}/> : view
-      ? <ClassMailScreen view={view} label={name+' '+label}/>
+    {view ? <ClassMailScreen view={view} label={name+' '+label}/>
       : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading="lazy"/>}
-    {!framed && <span aria-hidden="true"/>}
+    {!framed && !hasIsland && <span aria-hidden="true"/>}
   </>;
-  const className = 'case-phone' + (framed ? ' case-phone--framed' : '');
-  return interactive
-    ? <div ref={device} className={className + ' project-phone'}>
-        <div className="phone-state" key={index}>{contents}</div>
-        {tapping && point && <i className="demo-touch" aria-hidden="true"
-          style={{left:point[0]+'%',top:point[1]+'%'}}/>}
-      </div>
-    : <div className={className}>{contents}</div>;
+  return <div ref={device} className={'case-phone'+(framed?' case-phone--framed':'')+(featured?' project-phone':'')}>
+    {phase === 'done' ? <div className="phone-state">{contents}</div> : contents}
+    {phase === 'tap' && <i className="demo-touch" aria-hidden="true"
+      style={{left:demo.point[0]+'%',top:demo.point[1]+'%'}}/>}
+  </div>;
 }
 
 export function PhoneGroup({name, interactive = false}) {
   return <div className="case-cover-phones">
     {screens[name].map(({label}, index) =>
-      <Phone key={label} name={name} initialScreen={index} interactive={interactive}/>)}
+      <Phone key={label} name={name} screen={screens[name][index]} featured={interactive}
+        demo={interactive && index === 1 ? demos[name] : undefined}/>)}
   </div>;
 }
 
