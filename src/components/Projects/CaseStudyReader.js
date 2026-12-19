@@ -39,11 +39,60 @@ function ClosetPreview({route,label}) {
   </div>;
 }
 
+// Positions are percentages of the visible device, in the order of its screens.
+const demoTaps = {
+  CARTograph: [[51,46], [50,56], null],
+  'Digital Closet': [[38,94], [86,94], null],
+  ClassMail: [[58,17], [46,28], null]
+};
+
 function Phone({name, initialScreen, interactive}) {
   const [index, setIndex] = React.useState(initialScreen);
+  const [tapping, setTapping] = React.useState(false);
+  const device = React.useRef(null);
   const states = screens[name];
+
+  useEffect(()=>{
+    if (!interactive) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    let visible = false;
+    let screen = initialScreen;
+    function play() {
+      const point = demoTaps[name][screen];
+      setTapping(Boolean(point));
+      timer = window.setTimeout(()=>{
+        screen = (screen + 1) % states.length;
+        setTapping(false);
+        setIndex(screen);
+        timer = window.setTimeout(play, 3250);
+      }, point ? 750 : 900);
+    }
+    function sync() {
+      window.clearTimeout(timer);
+      setTapping(false);
+      if (motion.matches) setIndex(initialScreen);
+      if (visible && !document.hidden && !motion.matches) {
+        timer = window.setTimeout(play, 1900 + initialScreen * 620);
+      }
+    }
+    const observer = new IntersectionObserver(([entry])=>{
+      visible = entry.isIntersecting;
+      sync();
+    }, {threshold:.45});
+    observer.observe(device.current);
+    motion.addEventListener('change',sync);
+    document.addEventListener('visibilitychange',sync);
+    return ()=>{
+      observer.disconnect();
+      window.clearTimeout(timer);
+      motion.removeEventListener('change',sync);
+      document.removeEventListener('visibilitychange',sync);
+    };
+  },[interactive, initialScreen, name, states]);
+
   const {route, view, image, label, framed, preview} = states[index];
-  const next = (index + 1) % states.length;
+  const point = demoTaps[name][index];
   const contents = <>
     {route ? <ClosetPreview route={route} label={label}/> : view
       ? <ClassMailScreen view={view} label={name+' '+label}/>
@@ -52,11 +101,10 @@ function Phone({name, initialScreen, interactive}) {
   </>;
   const className = 'case-phone' + (framed ? ' case-phone--framed' : '');
   return interactive
-    ? <div className={className + ' project-phone'}>
+    ? <div ref={device} className={className + ' project-phone'}>
         <div className="phone-state" key={index}>{contents}</div>
-        <button type="button" className="phone-next"
-          aria-label={name + ': ' + label + '. Show ' + states[next].label}
-          onClick={() => setIndex(current => (current + 1) % states.length)}/>
+        {tapping && point && <i className="demo-touch" aria-hidden="true"
+          style={{left:point[0]+'%',top:point[1]+'%'}}/>}
       </div>
     : <div className={className}>{contents}</div>;
 }
