@@ -39,6 +39,12 @@ function Phone({name, screen, featured, demo}) {
   const device = React.useRef(null);
   useEffect(()=>{
     if (!demo) return;
+    // Warm the image cache for both the automatic tap and the study controls.
+    if (demo.result.image) {
+      const nextScreen = new Image();
+      nextScreen.src = demo.result.image;
+    }
+    if (!window.IntersectionObserver) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let tapTimer;
     let finishTimer;
@@ -47,7 +53,7 @@ function Phone({name, screen, featured, demo}) {
       window.clearTimeout(tapTimer);
       window.clearTimeout(finishTimer);
       if (played || motion.matches) return;
-      if (!entry.isIntersecting) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .6) {
         setPhase('initial');
         return;
       }
@@ -71,7 +77,7 @@ function Phone({name, screen, featured, demo}) {
   const {view,image,label,framed,preview,hasIsland} = phase === 'done' ? demo.result : screen;
   const contents = <>
     {view ? <ClassMailScreen view={view} label={name+' '+label}/>
-      : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading="lazy"/>}
+      : <img className={preview ? 'home-preview' : undefined} src={image} alt={name+' '+label} loading={featured && phase !== 'done' ? 'lazy' : 'eager'}/>}
     {!framed && !hasIsland && <span aria-hidden="true"/>}
   </>;
   return <div ref={device} className={'case-phone'+(framed?' case-phone--framed':'')+(featured?' project-phone':'')}>
@@ -121,7 +127,7 @@ function Walkthrough({study}) {
     </div>
     <div id="study-screen" className="study-screen" aria-live="polite" aria-atomic="true">
       <div className="case-cover-phones">
-        <Phone key={current.label} name={study.name} screen={walkthroughScreens[study.name][active]}/>
+        <Phone name={study.name} screen={walkthroughScreens[study.name][active]}/>
       </div>
       <div>
         <h3>{current.title}</h3>
@@ -139,7 +145,7 @@ function Walkthrough({study}) {
 const CaseStudyReader = forwardRef(function CaseStudyReader({study, onClose}, ref) {
   useEffect(()=>{
     const previous = document.title;
-    document.title = study.name+' — Lynette Hemingway';
+    document.title = study.name+' â€” Lynette Hemingway';
     return () => {document.title = previous;};
   },[study.name]);
 
