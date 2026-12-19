@@ -145,7 +145,7 @@ function Walkthrough({study}) {
 const CaseStudyReader = forwardRef(function CaseStudyReader({study, onClose}, ref) {
   useEffect(()=>{
     const previous = document.title;
-    document.title = study.name+' â€” Lynette Hemingway';
+    document.title = study.name+' | Lynette Hemingway';
     return () => {document.title = previous;};
   },[study.name]);
 
