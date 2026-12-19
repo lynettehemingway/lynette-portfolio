@@ -86,30 +86,25 @@ const caseStudies = [
     summary: 'Is a cheaper grocery store worth the extra drive? I designed a way to compare the cost of a shopping list with the time and gas it takes to get there.',
     figmaLink: 'https://www.figma.com/design/XistMiifyOV3QTsQ6Caufa/cartograph?node-id=0-1&p=f&t=yQQsfgHBFYQhmXn6-0',
     link: 'https://devpost.com/software/cartograph',
-    intro: 'I designed the mobile app for our Esri hackathon team. My teammates built the routing tools, the shopping assistant and the price comparison behind it.',
-    story: [
-      {
-        title: 'Would you make a second stop?',
-        paragraphs: [
-          'Say the milk is cheaper across town. If you’re already headed that way, you might pick it up there. If you have to drive another twenty minutes, you might skip it. A list of stores sorted by price can’t tell you much about that choice.',
-          'I started by mapping out how someone goes from a grocery list to a route. The awkward part was switching between store prices and a map while trying to remember which items were cheaper where.'
-        ]
-      },
-      {
-        title: 'Why the map sits next to the prices',
-        paragraphs: [
-          'On the home screen, you can build a list or import a recipe. I put recent trips just below the map so you can start with last week’s groceries when you’re buying the same things again.',
-          'In the map view, each store has a distance and an estimated savings amount. You can see where the store is while you compare the numbers. That’s the moment I wanted to make easier.'
-        ]
-      },
-      {
-        title: 'What we could test in Redlands',
-        paragraphs: [
-          'Our team built a working demo for Redlands, California, and placed second at the Esri hackathon. We used a sample of grocery prices because we couldn’t get reliable live prices from every store.',
-          'The part I’d test next is the recommendation itself. I’d give shoppers the same list and two routes, then ask which one they’d take. I’m curious how much they’d need to save before an extra stop felt worthwhile.'
-        ]
-      }
-    ]
+    intro: 'I designed a grocery planner for the Esri hackathon that puts the cost of a shopping list and the drive to each store on the same map.',
+    facts: [
+      ['My role', 'Product designer · Mobile UI and branding'],
+      ['Timeline', 'July 2026 · Esri hackathon'],
+      ['Team', 'Design, engineering, GIS and AI']
+    ],
+    question: 'Would you make a second stop?',
+    problem: 'If milk is cheaper across town, I might pick it up on my way home. I probably wouldn’t drive twenty minutes just for milk. When I mapped out that decision, I kept switching between the grocery prices and the route.',
+    decision: 'I put distance and estimated savings on the same row so shoppers could weigh the two before choosing a store.',
+    detail: {image: 'deals', alt: 'Store listings with distance on the left and estimated savings on the right'},
+    walkthrough: 'From a grocery list to a route',
+    steps: [
+      {label: 'Home', title: 'Start with last week’s groceries', copy: 'I put recent trips just below the map. If you buy the same staples every week, you can start there. For a new meal, you can import a recipe or build a list from scratch.'},
+      {label: 'Nearby Deals', title: 'Compare the whole basket', copy: 'A deal on one item can be misleading. I highlighted the estimated savings for the whole list in green and aligned it on the right so it’s easy to compare stores as you scan down the page.'},
+      {label: 'Map', title: 'Keep the prices in view', copy: 'The store list stays open beneath the pins. You can check which stop is on your way and still see what you’d save, without keeping those numbers in your head.'}
+    ],
+    result: 'Second place at Esri',
+    outcome: 'I designed 8+ screens in Figma, along with the branding and Carter, our shopping assistant. My teammates built the routing and price comparison tools. Our Redlands demo placed second out of 13 teams.',
+    reflection: 'We used sample prices because we couldn’t get reliable live data from every store. I’d like to give shoppers two routes for the same list and find out how much they’d need to save to choose the longer one.'
   },
   {
     name: 'Digital Closet',
@@ -117,18 +112,25 @@ const caseStudies = [
     note: 'The Dressing Room',
     summary: 'I designed The Dressing Room from start to finish. It lets you recreate an outfit you’ve saved using clothes you already own.',
     site: 'https://dressing-room-theta.vercel.app/',
-    intro: 'I designed every screen in The Dressing Room, from adding the first piece of clothing to saving a complete outfit.',
-    story: [
-      {title: 'Starting with a photo', paragraphs: [
-        'Sometimes you know exactly how you want an outfit to feel, but you don’t own the pieces in the photo. I put “Recreate a look” at the top of Home so you can start with that photo and look for a match in your closet.'
-      ]},
-      {title: 'What I own and what I want', paragraphs: [
-        'I kept the wishlist separate from the closet. When I’m putting an outfit together, I want to know what I can actually wear today. If I’m missing a piece, I can save it for later.'
-      ]},
-      {title: 'An outfit worth repeating', paragraphs: [
-        'I wanted saved looks to be easy to recognize without opening each one. The previews show the pieces together, so you can pick out a familiar combination by its shapes and colors.'
-      ]}
-    ]
+    intro: 'I designed The Dressing Room from start to finish. It’s a way to take an outfit you saved in a photo and recreate it with the clothes in your closet.',
+    facts: [
+      ['My role', 'Product designer · All screens and interactions'],
+      ['Project', 'The Dressing Room'],
+      ['Platform', 'Mobile web']
+    ],
+    question: 'What can I wear from my own closet?',
+    problem: 'When I save a photo of an outfit, I usually like the way the pieces work together. A few weeks later, it’s hard to remember which jeans or bag I had in mind when I saved it.',
+    decision: 'I wanted to recognize an outfit before opening it, so I designed a preview that shows the pieces together.',
+    detail: {image: 'looks', alt: 'Saved looks with a collage of the individual pieces in each outfit'},
+    walkthrough: 'Putting a look together',
+    steps: [
+      {label: 'Home', title: 'Start with a photo', copy: 'I put “Recreate a look” at the top of Home, just above the saved outfits. That gives me two ways to get dressed. I can start with a new photo or go back to a combination I already like.'},
+      {label: 'My Clothes', title: 'Find the jeans in the photo', copy: 'I used large photos so I could tell two similar pairs of jeans apart by the wash or the cut. The category filters let me narrow the closet down to bottoms first.'},
+      {label: 'Wishlist', title: 'Keep a missing piece for later', copy: 'I gave the wishlist its own tab next to My Clothes. If I save a bag I don’t own yet, it’s still easy to find, and it won’t show up among the clothes I can wear today.'}
+    ],
+    result: 'A look I can wear again',
+    outcome: 'I designed the full flow, from adding a piece and recording its color, size and material to saving a complete outfit. The finished look goes back on Home, where I can find it the next time I’m getting dressed.',
+    reflection: 'The question I’d test next is how much detail people are willing to enter. I’d watch someone add five pieces from their closet and see which fields they skip.'
   },
   {
     name: 'ClassMail',
@@ -136,30 +138,25 @@ const caseStudies = [
     summary: 'A lab report reminder can get buried between campus newsletters. I helped design an inbox where students can check what’s due without opening every message.',
     figmaLink: 'https://www.figma.com/proto/FLob460o8DWzCK0HrIhopz/Minimum-Viable-Product?node-id=1-6&t=cwzKIRnFokg0UOys-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A5',
     figmaEmbed: 'https://embed.figma.com/proto/FLob460o8DWzCK0HrIhopz/Minimum-Viable-Product?node-id=1-6&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A5&embed-host=share',
-    intro: 'Five of us spent two weeks designing a student inbox. I worked on the dashboard, using our survey responses to figure out which details students needed to see before opening a message.',
-    story: [
-      {
-        title: 'Where did I see that due date?',
-        paragraphs: [
-          'A professor might post an assignment in Canvas and send a reminder by email. A few days later, you remember the reminder, but you still have to figure out where to look for the deadline.',
-          'In our survey, 62.5% of students said they sometimes or often missed important messages or deadlines. That made us look closely at what the subject line leaves out.'
-        ]
-      },
-      {
-        title: 'Following one lab report',
-        paragraphs: [
-          'Take the BIO101 lab report in the prototype. In All Mail, it sits right above a campus newsletter. We put the due date under the assignment title so you can tell at a glance that it’s due Wednesday.',
-          'Tap Deadlines and the newsletters drop out. Open the report and you’ll see how many days you have left, the late policy and a link back to Canvas. That’s where you’d still turn in the work.'
-        ]
-      },
-      {
-        title: 'Would students actually check it?',
-        paragraphs: [
-          'In our survey, 87.5% of respondents said they could see themselves using ClassMail. We finished with a clickable Figma prototype. We still had to find out whether it helped anyone catch a deadline they would have missed.',
-          'I’d start by asking students to find the next assignment due in a crowded inbox, without pointing out the filters. I’d watch whether they noticed the date in the message list or went straight to Deadlines.'
-        ]
-      }
-    ]
+    intro: 'I designed the dashboard for a student inbox that shows when assignments are due, even if you haven’t opened the email yet.',
+    facts: [
+      ['My role', 'Product designer · Inbox and dashboard'],
+      ['Timeline', 'April 2026 · Two weeks'],
+      ['Team', 'Five students']
+    ],
+    question: 'Where did I see that due date?',
+    problem: 'A professor posts an assignment in Canvas and sends a reminder by email. By the time you need the date, the reminder is somewhere between two campus newsletters.',
+    decision: 'In our survey, 25 of 40 students said they sometimes or often missed important messages or deadlines. That’s why I wanted students to see due dates right in the message list.',
+    detail: {image: 'mail', alt: 'A BIO101 lab report with a Wednesday due date just above the campus newsletter'},
+    walkthrough: 'Following one lab report',
+    steps: [
+      {label: 'All Mail', title: 'See the date in the inbox', copy: 'I gave the course, assignment and due date a line each. Even with a newsletter right below it, you can see that the BIO101 lab report is due Wednesday.'},
+      {label: 'Deadlines', title: 'Check what’s due this week', copy: 'The Deadlines filter takes the newsletters out of the list. I kept the same course icons and message layout so the lab report stays recognizable when the list changes.'},
+      {label: 'Lab report', title: 'Get back to Canvas', copy: 'Open the reminder and you can see how many days are left and what happens if you submit late. The link takes you straight to the assignment in Canvas, where you turn it in.'}
+    ],
+    result: 'Would students check it?',
+    outcome: 'I built 12+ screens in Figma and tested how students moved between the inbox and deadlines over three iterations. In our survey, 35 of 40 students said they’d consider using ClassMail.',
+    reflection: 'I’m still curious whether a student in a hurry would notice the date. I’d give them a full inbox and ask what’s due next, then watch whether they read the message previews or go straight to Deadlines.'
   }
 ];
 

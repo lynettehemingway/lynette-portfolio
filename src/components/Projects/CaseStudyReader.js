@@ -95,6 +95,47 @@ function DesignLink({study}) {
   </a>;
 }
 
+const walkthroughScreens = {
+  CARTograph: [screens.CARTograph[1], demos.CARTograph.result, screens.CARTograph[2]],
+  'Digital Closet': [screens['Digital Closet'][0], screens['Digital Closet'][1], demos['Digital Closet'].result],
+  ClassMail: [screens.ClassMail[0], screens.ClassMail[1], demos.ClassMail.result]
+};
+
+function ScreenDetail({detail}) {
+  return <figure className={'study-crop study-crop--'+detail.image}>
+    {detail.image === 'mail'
+      ? <ClassMailScreen view="mail" label={detail.alt}/>
+      : <img src={detail.image === 'looks' ? closetHome : deals} alt={detail.alt}/>}
+  </figure>;
+}
+
+function Walkthrough({study}) {
+  const [active, setActive] = React.useState(0);
+  const current = study.steps[active];
+  return <section className="study-walkthrough" aria-labelledby="walkthrough-title">
+    <h2 id="walkthrough-title">{study.walkthrough}</h2>
+    <div className="study-choices" role="group" aria-label="Choose a screen">
+      {study.steps.map((step, index) =>
+        <button type="button" key={step.label} aria-pressed={index === active}
+          aria-controls="study-screen" onClick={()=>setActive(index)}>{step.label}</button>)}
+    </div>
+    <div id="study-screen" className="study-screen" aria-live="polite" aria-atomic="true">
+      <div className="case-cover-phones">
+        <Phone key={current.label} name={study.name} screen={walkthroughScreens[study.name][active]}/>
+      </div>
+      <div>
+        <h3>{current.title}</h3>
+        <p>{current.copy}</p>
+      </div>
+    </div>
+    {study.figmaEmbed &&
+      <details className="case-prototype">
+        <summary>Try the ClassMail prototype</summary>
+        <iframe src={study.figmaEmbed} title="Interactive ClassMail prototype" loading="lazy" allowFullScreen/>
+      </details>}
+  </section>;
+}
+
 const CaseStudyReader = forwardRef(function CaseStudyReader({study, onClose}, ref) {
   useEffect(()=>{
     const previous = document.title;
@@ -108,25 +149,34 @@ const CaseStudyReader = forwardRef(function CaseStudyReader({study, onClose}, re
       <DesignLink study={study}/>
     </nav>
     <article className="case-reader-article">
-      <header className="case-reader-intro">
-        <h1 id="case-reader-title">{study.name}</h1>
-        <p>{study.intro}</p>
+      <header className="study-hero">
+        <div>
+          <h1 id="case-reader-title">{study.name}</h1>
+          <p>{study.intro}</p>
+          <dl>{study.facts.map(([label,value]) =>
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </div>
+        <figure className="case-cover-phones">
+          {(study.name === 'CARTograph' ? walkthroughScreens.CARTograph : screens[study.name]).map(screen =>
+            <Phone key={screen.label} name={study.name} screen={screen}/>)}
+        </figure>
       </header>
-      <figure className="case-cover"><PhoneGroup name={study.name}/></figure>
-      {study.story.map((chapter,index) =>
-        <section className="case-chapter" key={chapter.title}>
-          <h2>{chapter.title}</h2>
-          {chapter.paragraphs.map(copy => <p key={copy}>{copy}</p>)}
-          {index === 1 && study.figmaEmbed &&
-            <details className="case-prototype">
-              <summary>Try ClassMail here</summary>
-              <iframe src={study.figmaEmbed} title="Interactive ClassMail prototype" loading="lazy" allowFullScreen/>
-            </details>}
-        </section>
-      )}
+      <section className="study-problem">
+        <h2>{study.question}</h2>
+        <div className="study-panel">
+          <div><p>{study.problem}</p><p>{study.decision}</p></div>
+          <ScreenDetail detail={study.detail}/>
+        </div>
+      </section>
+      <Walkthrough study={study}/>
+      <section className="study-result">
+        <h2>{study.result}</h2>
+        <div><p>{study.outcome}</p><p>{study.reflection}</p></div>
+      </section>
       <footer className="case-reader-footer">
         <button type="button" onClick={onClose}>All projects</button>
-        {study.link ? <a href={study.link} target="_blank" rel="noopener noreferrer">See the hackathon entry </a> : <DesignLink study={study}/>}
+        {study.link ? <a href={study.link} target="_blank" rel="noopener noreferrer">See the hackathon entry</a> : <DesignLink study={study}/>}
       </footer>
     </article>
   </section>;
